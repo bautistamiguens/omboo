@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMBOO · Estudio creativo</title>
+<meta name="description" content="OMBOO, estudio creativo en Barcelona. Anuncios, personajes y contenido para marcas.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Unbounded:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F1EA}
+a{color:inherit}a:hover{color:#D7262E}
+input,textarea,select,button{font-family:inherit}
+@keyframes omb-wall{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes omb-spin{to{transform:rotate(360deg)}}
+@keyframes omb-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes omb-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes omb-shadow{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(0.75);opacity:0.6}}
+@keyframes omb-scenes{0%,22%{background:#FFF1E0}25%,47%{background:#D7262E}50%,72%{background:#111111}75%,97%{background:#F5A3A6}100%{background:#FFF1E0}}
+@keyframes omb-pop{0%,8%{transform:scale(0);opacity:0}16%,88%{transform:scale(1);opacity:1}100%{transform:scale(0);opacity:0}}
+@keyframes omb-beat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes omb-up{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+.omb-wall-track{animation:omb-wall 60s linear infinite}
+.omb-wall:hover .omb-wall-track{animation-play-state:paused}
+.omb-wall-card{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.omb-wall-card:hover{transform:scale(1.06) rotate(-1.5deg)}
+.omb-spin{animation:omb-spin 22s linear infinite}
+.omb-spin-slow{animation:omb-spin 40s linear infinite}
+.omb-bob{animation:omb-bob 3s ease-in-out infinite}
+.omb-float{animation:omb-float 4s ease-in-out infinite}
+.omb-shadow{animation:omb-shadow 4s ease-in-out infinite}
+.omb-scenes{animation:omb-scenes 8s steps(1) infinite}
+.omb-pop{animation:omb-pop 4.5s ease-out infinite}
+.omb-beat{display:inline-block;animation:omb-beat 1.2s ease-in-out infinite}
+.omb-lift{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.omb-lift:hover{transform:translateY(-8px)}
+.omb-lift .omb-phone{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.omb-lift:hover .omb-phone{transform:rotate(0deg) scale(1.04)}
+@supports (animation-timeline: view()){.omb-rv{animation:omb-up linear both;animation-timeline:view();animation-range:entry 0% cover 22%}}
+@media (prefers-reduced-motion: reduce){.omb-wall-track,.omb-spin,.omb-spin-slow,.omb-bob,.omb-float,.omb-shadow,.omb-scenes,.omb-pop,.omb-beat,.omb-rv{animation:none !important}}
+@media (max-width: 700px){.omb-phone{width:31% !important}.omb-wall-card{width:160px !important}}
+@keyframes omb-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width: 900px){.omb-svc{grid-template-columns:1fr 1fr !important}.omb-svc-card{grid-column:auto !important}}
+@media (max-width: 600px){.omb-svc{grid-template-columns:1fr !important}}
+@media (max-width: 900px){.omb-links,.omb-cta{display:none !important}.omb-burger{display:flex !important}.omb-nav{flex-wrap:nowrap !important;justify-content:space-between !important}}
+</style>
+
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="font-family: Inter, sans-serif; color: #111111; background: #F6F1EA; min-height: 100vh">
+
+<header style="position: sticky; top: 0; z-index: 5; padding: 12px 16px">
+<nav class="omb-nav" style="max-width: 1320px; margin: 0 auto; background: rgba(246,241,234,0.92); border: 1px solid #E2D9CE; border-radius: 999px; padding: 8px 8px 8px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px">
+<a href="#top" aria-label="OMBOO" style="display: flex; align-items: center; gap: 8px; text-decoration: none">
+<svg width="28" height="28" viewBox="0 0 160 160" aria-hidden="true"><path d="M80 60 a6 6 0 0 1 12 0 a12 12 0 0 1 -24 0 a18 18 0 0 1 36 0 a24 24 0 0 1 -48 0 a30 30 0 0 1 60 0 a36 36 0 0 1 -72 0" fill="none" stroke="#111111" stroke-width="11" stroke-linecap="round"></path><path d="M80 96 C79 122 62 140 46 152 M80 96 C81 122 98 140 114 152" fill="none" stroke="#111111" stroke-width="11" stroke-linecap="round"></path><circle cx="86" cy="60" r="8" fill="#D7262E"></circle></svg>
+<svg width="78" height="28" viewBox="0 0 500 180" aria-hidden="true"><g fill="none" stroke="#111111" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="45" cy="90" rx="36" ry="80"></ellipse><path d="M45 48 L45 132"></path><path d="M100 170 L100 12 L186 12 L186 170 M143 12 L143 118"></path><path d="M210 170 L210 12 L258 12 L258 72 L288 96 L288 170 Z"></path><ellipse cx="350" cy="90" rx="36" ry="80"></ellipse><path d="M350 48 L350 132"></path><ellipse cx="450" cy="90" rx="36" ry="80"></ellipse><path d="M450 48 L450 132"></path></g></svg>
+</a>
+<div class="omb-links" style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; font-weight: 500; flex: 1 1 auto; justify-content: center">
+<a href="#servicios" style="text-decoration: none">{{t.navServices}}</a>
+<a href="#proceso" style="text-decoration: none">{{t.navProcess}}</a>
+<a href="#portfolio" style="text-decoration: none">{{t.navWork}}</a>
+<a href="#nosotros" style="text-decoration: none">{{t.navAbout}}</a>
+<a href="#faq" style="text-decoration: none">FAQ</a>
+<a href="juegos.html" style="text-decoration: none; color: #D7262E; font-weight: 600">{{t.navGame}}</a>
+</div>
+<div role="group" aria-label="Idioma / Idioma / Language" style="display: flex; background: #EAE2D7; border-radius: 999px; padding: 3px">
+<button onClick="{{ setEs }}" aria-pressed="{{ isEs }}" style="border: 0; border-radius: 999px; padding: 8px 12px; min-height: 36px; font-weight: 600; font-size: 13px; cursor: pointer; background: {{ esBg }}; color: #111111">ES</button>
+<button onClick="{{ setCa }}" aria-pressed="{{ isCa }}" style="border: 0; border-radius: 999px; padding: 8px 12px; min-height: 36px; font-weight: 600; font-size: 13px; cursor: pointer; background: {{ caBg }}; color: #111111">CA</button>
+<button onClick="{{ setEn }}" aria-pressed="{{ isEn }}" style="border: 0; border-radius: 999px; padding: 8px 12px; min-height: 36px; font-weight: 600; font-size: 13px; cursor: pointer; background: {{ enBg }}; color: #111111">EN</button>
+</div>
+<a href="#contacto" class="omb-cta" style="background: #111111; color: #F6F1EA; text-decoration: none; font-weight: 600; font-size: 14px; padding: 13px 20px; border-radius: 999px">{{t.navCta}}</a>
+<button class="omb-burger" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-label="{{t.menu}}" style="display: none; width: 44px; height: 44px; border: 0; border-radius: 999px; background: #111111; color: #F6F1EA; align-items: center; justify-content: center; cursor: pointer; flex: none"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="{{ burgerPath }}" stroke="#F6F1EA" stroke-width="2" stroke-linecap="round" fill="none"></path></svg></button>
+</nav>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 1320px; margin: 8px auto 0; background: #FFFFFF; border: 1px solid #E2D9CE; border-radius: 24px; padding: 12px; display: flex; flex-direction: column; font-size: 18px; font-weight: 600">
+<a href="#servicios" onClick="{{ closeMenu }}" style="text-decoration: none; padding: 12px">{{t.navServices}}</a>
+<a href="#proceso" onClick="{{ closeMenu }}" style="text-decoration: none; padding: 12px">{{t.navProcess}}</a>
+<a href="#portfolio" onClick="{{ closeMenu }}" style="text-decoration: none; padding: 12px">{{t.navWork}}</a>
+<a href="#nosotros" onClick="{{ closeMenu }}" style="text-decoration: none; padding: 12px">{{t.navAbout}}</a>
+<a href="#faq" onClick="{{ closeMenu }}" style="text-decoration: none; padding: 12px">FAQ</a>
+<a href="juegos.html" style="text-decoration: none; padding: 12px; color: #D7262E">{{t.navGame}}</a>
+<a href="#contacto" onClick="{{ closeMenu }}" style="margin-top: 6px; background: #111111; color: #F6F1EA; text-decoration: none; text-align: center; padding: 14px; border-radius: 999px">{{t.navCta}}</a>
+</div>
+</sc-if>
+</header>
+
+<section id="top" onMouseMove="{{ heroMove }}" style="max-width: 1320px; margin: 0 auto; padding: 56px 16px 24px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; font-size: 14px; font-weight: 500">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 999px; background: #D7262E"></span>{{t.heroKicker}}</span>
+<span style="color: #6B5F57">Barcelona · ES / CA / EN</span>
+</div>
+<h1 style="margin: 0; font-family: Unbounded, Inter, sans-serif; font-weight: 600; font-size: clamp(42px, 6.8vw, 112px); line-height: 0.98; letter-spacing: -0.02em; max-width: 1200px; text-shadow: {{ heroShadow }}">{{t.heroTitle}}</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between">
+<p style="margin: 0; font-size: 20px; line-height: 1.45; max-width: 520px; color: #3A322D">{{t.heroSub}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="#contacto" style="background: #D7262E; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 16px; padding: 16px 24px; border-radius: 999px">{{t.heroCta1}} →</a>
+<a href="juegos.html" style="background: #FFFFFF; border: 1px solid #E2D9CE; color: #111111; text-decoration: none; font-weight: 600; font-size: 16px; padding: 16px 24px; border-radius: 999px">{{t.heroCta2}}</a>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1320px; margin: 0 auto; padding: 16px 16px 0">
+<div style="position: relative; background: #D7262E; border-radius: 32px; min-height: 560px; overflow: hidden; display: flex; flex-wrap: wrap; align-items: stretch; gap: 24px; padding: 32px; box-sizing: border-box">
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; color: #FFF1E0">
+<svg class="omb-spin-slow" width="300" height="300" viewBox="0 0 160 160" aria-hidden="true" style="max-width: 70%; height: auto"><path d="M80 60 a6 6 0 0 1 12 0 a12 12 0 0 1 -24 0 a18 18 0 0 1 36 0 a24 24 0 0 1 -48 0 a30 30 0 0 1 60 0 a36 36 0 0 1 -72 0" fill="none" stroke="#FFF1E0" stroke-width="7" stroke-linecap="round"></path><path d="M80 96 C79 122 62 140 46 152 M80 96 C81 122 98 140 114 152" fill="none" stroke="#FFF1E0" stroke-width="7" stroke-linecap="round"></path><circle cx="86" cy="60" r="5" fill="#111111"></circle></svg>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 48px">
+<div><div style="font-family: Unbounded, Inter, sans-serif; font-size: 45px; font-weight: 600; letter-spacing: -0.02em; line-height: 1">4</div><div style="font-size: 14px">{{t.stat1}}</div></div>
+<div><div style="font-family: Unbounded, Inter, sans-serif; font-size: 45px; font-weight: 600; letter-spacing: -0.02em; line-height: 1">0</div><div style="font-size: 14px">{{t.stat2}}</div></div>
+<div><div style="font-family: Unbounded, Inter, sans-serif; font-size: 45px; font-weight: 600; letter-spacing: -0.02em; line-height: 1">9:16</div><div style="font-size: 14px">{{t.stat3}}</div></div>
+</div>
+</div>
+<div style="flex: 1 1 260px; display: flex; justify-content: center; align-items: center">
+<div style="width: 270px; aspect-ratio: 9 / 16; background: #111111; border-radius: 28px; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 30px 60px rgba(0,0,0,0.25)">
+<div style="display: flex; justify-content: space-between; color: #FFF1E0; font-size: 12px; font-weight: 600"><span>@omboo.studio</span><span>Reel</span></div>
+<div style="align-self: center; background: #FFF1E0; color: #111111; font-weight: 700; font-size: 17px; line-height: 1.25; padding: 12px 14px; border-radius: 14px; transform: rotate(-3deg); text-align: center">What if you never lost a sock again?</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="height: 4px; border-radius: 4px; background: #3A3333"><div style="width: 62%; height: 4px; border-radius: 4px; background: #D7262E"></div></div>
+<div style="color: #CDB9A6; font-size: 12px">{{t.reelCaption}}</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="{{ t.wallTitle }}" style="padding: 96px 0 8px; display: flex; flex-direction: column; gap: 28px">
+<div class="omb-rv" style="max-width: 1320px; width: 100%; margin: 0 auto; padding: 0 16px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end">
+<h2 style="margin: 0; font-family: Unbounded, Inter, sans-serif; font-weight: 600; font-size: clamp(32px, 3.8vw, 55px); line-height: 0.98; letter-spacing: -0.02em">{{ t.wallTitle }}</h2>
+<p style="margin: 0; font-size: 16px; color: #6B5F57; max-width: 340px">{{ t.wallSub }}</p>
+</div>
+<div class="omb-wall" style="overflow: hidden">
+<div class="omb-wall-track" style="display: flex; gap: 14px; width: max-content; padding: 10px 0">
+<div class="omb-wall-card" style="width: 240px; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; flex: none; background: #111111"><video src="b8d3822adc8ab7880de6d23f2f543317.mp4" poster="ccf28ba381b7db5d8adfe599a8a4de0a.jpg" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; display: block"></video></div>
+<div class="omb-wall-card" style="width: 240px; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; flex: none; background: #111111"><video src="be207cd0b14cb1efef3f235651642a9b.mp4" poster="56a1100b36df7dae9307b7034f4f3fab.jpg" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; display: block"></video></div>
+<div class="omb-wall-card" style="width: 240px; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; flex: none; background: #111111"><video src="8f2f04eca3b3c0d6da5889e300d73463.mp4" poster="230d0e67db777603a1e64575544b7075.jpg" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; display: block"></video></div>
+<div class="omb-wall-card" style="width: 240px; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; flex: none; background: #111111"><video src="93566d2249874124ef01915a916f0842.mp4" poster="42f8889038f35b3cf1e7c57e06d81598.jpg" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; display: block"></video></div>
+<div class="omb-wall-card" style="width: 240px; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; flex: none; background: #111111"><video src="85ac01003621124cc6d0d62cf4c9882c.mp4" poster="75dd2721f39b8efc0aed4646783a3145.jpg" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; display: block"></video></div>
+<div class="omb-wall-card" style="width: 240px; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; flex: none; background: #111111"><video src="4eef6df3317d19fee4740b0402c49d69.mp4" poster="f2c372c930acf6690ede843f40ca3b6b.jpg" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; display: block"></video></div>
+<div class="omb-wall-card" aria-hidden="true" style="width: 240px; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; flex: none; background: #111111"><video src="b8d3822adc8ab7880de6d23f2f543317.mp4" poster="ccf28ba381b7db5d8adfe599a8a4de0a.jpg" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; display: block"></video></div>
+<div class="omb-wall-card" aria-hidden="true" style="width: 240px; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; flex: none; background: #111111"><video src="be207cd0b14cb1efef3f235651642a9b.mp4" poster="56a1100b36df7dae9307b7034f4f3fab.jpg" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; display: block"></video></div>
+<div class="omb-wall-card" aria-hidden="true" style="width: 240px; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; flex: none; background: #111111"><video src="8f2f04eca3b3c0d6da5889e300d73463.mp4" poster="230d0e67db777603a1e64575544b7075.jpg" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; display: block"></video></div>
+<div class="omb-wall-card" aria-hidden="true" style="width: 240px; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; flex: none; background: #111111"><video src="93566d2249874124ef01915a916f0842.mp4" poster="42f8889038f35b3cf1e7c57e06d81598.jpg" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; display: block"></video></div>
+<div class="omb-wall-card" aria-hidden="true" style="width: 240px; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; flex: none; background: #111111"><video src="85ac01003621124cc6d0d62cf4c9882c.mp4" poster="75dd2721f39b8efc0aed4646783a3145.jpg" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; display: block"></video></div>
+<div class="omb-wall-card" aria-hidden="true" style="width: 240px; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; flex: none; background: #111111"><video src="4eef6df3317d19fee4740b0402c49d69.mp4" poster="f2c372c930acf6690ede843f40ca3b6b.jpg" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; display: block"></video></div>
+</div>
+</div>
+</section>
+
+<section aria-label="{{t.servicesAria}}" style="overflow: hidden; padding: 40px 0; border-bottom: 1px solid #E2D9CE">
+<div style="display: flex; width: max-content; animation: omb-marquee 40s linear infinite; gap: 48px; font-family: Unbounded, Inter, sans-serif; font-size: 35px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap">
+<sc-for list="{{ marquee }}" as="m" hint-placeholder-count="10">
+<span style="display: flex; align-items: center; gap: 48px">{{ m }}<span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 999px; background: #D7262E"></span></span>
+</sc-for>
+</div>
+</section>
+
+<section id="servicios" style="max-width: 1320px; margin: 0 auto; padding: 112px 16px 96px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">
+<h2 style="margin: 0; font-family: Unbounded, Inter, sans-serif; font-weight: 600; font-size: clamp(32px, 3.8vw, 55px); line-height: 0.98; letter-spacing: -0.02em; max-width: 760px">{{t.svcTitle}}</h2>
+<p style="margin: 0; font-size: 16px; color: #6B5F57; max-width: 320px">{{t.svcSub}}</p>
+</div>
+<div class="omb-svc" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+
+<div class="omb-svc-card omb-lift omb-rv" style="grid-column: span 2; background: #111111; color: #F6F1EA; border-radius: 24px; padding: 16px 16px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="border-radius: 18px; height: 300px; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; background: #1E1A18; gap: 14px">
+<div class="omb-phone" style="width: 150px; aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: #111111; border: 3px solid #111111; flex: none; transform: rotate(-5deg)"><video src="b8d3822adc8ab7880de6d23f2f543317.mp4" poster="ccf28ba381b7db5d8adfe599a8a4de0a.jpg" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; display: block"></video></div>
+<div class="omb-phone" style="width: 170px; aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: #111111; border: 3px solid #111111; flex: none; transform: rotate(0deg)"><video src="85ac01003621124cc6d0d62cf4c9882c.mp4" poster="75dd2721f39b8efc0aed4646783a3145.jpg" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; display: block"></video></div>
+<div class="omb-phone" style="width: 150px; aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: #111111; border: 3px solid #111111; flex: none; transform: rotate(5deg)"><video src="8f2f04eca3b3c0d6da5889e300d73463.mp4" poster="230d0e67db777603a1e64575544b7075.jpg" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; display: block"></video></div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap">
+<h3 style="margin: 0; font-family: Unbounded, Inter, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1">{{ svc0.title }}</h3>
+<span style="font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid #4A4040; white-space: nowrap"><s style="opacity: 0.55; font-weight: 500">{{ svc0.old }}</s> {{ svc0.price }}</span>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; opacity: 0.8">{{ svc0.desc }}</p>
+</div>
+
+<div class="omb-svc-card omb-lift omb-rv" style="background: #FFFFFF; color: #111111; border: 1px solid #E2D9CE; border-radius: 24px; padding: 16px 16px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="border-radius: 18px; height: 300px; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; background: #F5A3A6">
+<div style="position: relative; width: 250px; height: 250px; flex: none"><svg class="omb-spin" width="250" height="250" viewBox="0 0 250 250" aria-hidden="true" style="position: absolute; left: 0; top: 0; transform-origin: 125px 125px"><defs><path id="ombRing" d="M125 125 m-105 0 a105 105 0 1 1 210 0 a105 105 0 1 1 -210 0"></path></defs><text font-family="Unbounded, Inter, sans-serif" font-size="14" font-weight="600" fill="#111111" letter-spacing="3"><textPath href="#ombRing">360° · OMBOO · 360° · OMBOO · 360° · OMBOO · 360° ·</textPath></text></svg><img src="d5203d6f73c57a029ed8e7b0945533cc.jpg" alt="" style="position: absolute; left: 40px; top: 40px; width: 170px; height: 170px; box-sizing: border-box; border-radius: 999px; object-fit: cover; object-position: center 30%; border: 4px solid #111111"/></div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap">
+<h3 style="margin: 0; font-family: Unbounded, Inter, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1">{{ svc1.title }}</h3>
+<span style="font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid #E2D9CE; white-space: nowrap"><s style="opacity: 0.55; font-weight: 500">{{ svc1.old }}</s> {{ svc1.price }}</span>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; opacity: 0.8">{{ svc1.desc }}</p>
+</div>
+
+<div class="omb-svc-card omb-lift omb-rv" style="background: #FFFFFF; color: #111111; border: 1px solid #E2D9CE; border-radius: 24px; padding: 16px 16px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div class="omb-scenes" style="border-radius: 18px; height: 300px; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center">
+<div class="omb-float" style="display: flex; flex-direction: column; align-items: center">
+<div style="width: 34px; height: 26px; background: #111111; border-radius: 6px 6px 2px 2px"></div>
+<div style="width: 96px; height: 170px; background: #FFF1E0; border: 3px solid #111111; border-radius: 22px; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><span style="font-family: Unbounded, Inter, sans-serif; font-weight: 600; font-size: 13px; color: #D7262E">Nº 01</span></div>
+<div class="omb-shadow" style="width: 110px; height: 14px; border-radius: 999px; background: rgba(17,17,17,0.25); margin-top: 10px"></div>
+</div>
+<span style="position: absolute; left: 12px; bottom: 12px; background: #FFFFFF; color: #111111; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px">{{ t.svcScenes }}</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap">
+<h3 style="margin: 0; font-family: Unbounded, Inter, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1">{{ svc2.title }}</h3>
+<span style="font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid #E2D9CE; white-space: nowrap"><s style="opacity: 0.55; font-weight: 500">{{ svc2.old }}</s> {{ svc2.price }}</span>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; opacity: 0.8">{{ svc2.desc }}</p>
+</div>
+
+<div class="omb-svc-card omb-lift omb-rv" style="background: #F5A3A6; color: #111111; border-radius: 24px; padding: 16px 16px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="border-radius: 18px; height: 300px; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; background: #FFF1E0; gap: 10px">
+<div class="omb-phone" style="width: 120px; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #111111; border: 3px solid #111111; flex: none; transform: rotate(-4deg)"><video src="85ac01003621124cc6d0d62cf4c9882c.mp4" poster="75dd2721f39b8efc0aed4646783a3145.jpg" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; display: block"></video></div>
+<span style="font-family: Unbounded, Inter, sans-serif; font-size: 28px; font-weight: 600; color: #D7262E">+</span>
+<div class="omb-phone" style="width: 120px; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #111111; border: 3px solid #111111; flex: none; transform: rotate(4deg)"><video src="b8d3822adc8ab7880de6d23f2f543317.mp4" poster="ccf28ba381b7db5d8adfe599a8a4de0a.jpg" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: 100%; object-fit: cover; display: block"></video></div>
+<span style="position: absolute; left: 12px; bottom: 12px; background: #111111; color: #FFF1E0; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px">{{ t.svcPack }}</span>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap">
+<h3 style="margin: 0; font-family: Unbounded, Inter, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1">{{ svc3.title }}</h3>
+<span style="font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid #E2D9CE; white-space: nowrap"><s style="opacity: 0.55; font-weight: 500">{{ svc3.old }}</s> {{ svc3.price }}</span>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; opacity: 0.8">{{ svc3.desc }}</p>
+</div>
+
+<div class="omb-svc-card omb-lift omb-rv" style="background: #FFFFFF; color: #111111; border: 1px solid #E2D9CE; border-radius: 24px; padding: 16px 16px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="border-radius: 18px; height: 300px; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; background: #EAE2D7">
+<div style="width: 236px; background: #FFFFFF; border-radius: 16px; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; border: 1px solid #E2D9CE">
+<div style="display: flex; align-items: center; gap: 10px">
+<span class="omb-spin-slow" style="width: 40px; height: 40px; border-radius: 999px; background: #D7262E; display: flex; align-items: center; justify-content: center; flex: none; border: 2px solid #F5A3A6"><svg width="28" height="28" viewBox="0 0 160 160" aria-hidden="true"><path d="M80 60 a6 6 0 0 1 12 0 a12 12 0 0 1 -24 0 a18 18 0 0 1 36 0 a24 24 0 0 1 -48 0 a30 30 0 0 1 60 0 a36 36 0 0 1 -72 0" fill="none" stroke="#FFF1E0" stroke-width="12" stroke-linecap="round"></path><path d="M80 96 C79 122 62 140 46 152 M80 96 C81 122 98 140 114 152" fill="none" stroke="#FFF1E0" stroke-width="12" stroke-linecap="round"></path></svg></span>
+<div style="display: flex; flex-direction: column; line-height: 1.25"><span style="font-size: 13px; font-weight: 700">omboo.studio</span><span style="font-size: 11px; color: #6B5F57">{{t.igBio}}</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px"><span class="omb-pop" style="aspect-ratio: 1; border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; background: #D7262E; animation-delay: 0.0s"><span style="font-family: Unbounded, Inter, sans-serif; font-weight: 600; font-size: 9px; line-height: 1.05; color: #FFF1E0; padding: 4px">{{t.heroTitle}}</span></span><span class="omb-pop" style="aspect-ratio: 1; border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; background: #3B0A14; animation-delay: 0.25s"><img src="230d0e67db777603a1e64575544b7075.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"/></span><span class="omb-pop" style="aspect-ratio: 1; border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; background: #FFF1E0; animation-delay: 0.5s"><svg width="46" height="46" viewBox="0 0 160 160" aria-hidden="true"><path d="M80 60 a6 6 0 0 1 12 0 a12 12 0 0 1 -24 0 a18 18 0 0 1 36 0 a24 24 0 0 1 -48 0 a30 30 0 0 1 60 0 a36 36 0 0 1 -72 0" fill="none" stroke="#111111" stroke-width="11" stroke-linecap="round"></path><path d="M80 96 C79 122 62 140 46 152 M80 96 C81 122 98 140 114 152" fill="none" stroke="#111111" stroke-width="11" stroke-linecap="round"></path></svg></span><span class="omb-pop" style="aspect-ratio: 1; border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; background: #111111; animation-delay: 0.75s"><img src="ccf28ba381b7db5d8adfe599a8a4de0a.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"/></span><span class="omb-pop" style="aspect-ratio: 1; border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; background: #111111; animation-delay: 1.0s"><span style="display: flex; gap: 1px"><span style="width: 9px; height: 9px; border-radius: 2px; background: #D7262E; color: #FFF; font-size: 7px; font-weight: 700; display: flex; align-items: center; justify-content: center">O</span><span style="width: 9px; height: 9px; border-radius: 2px; background: #F5A3A6; color: #111; font-size: 7px; font-weight: 700; display: flex; align-items: center; justify-content: center">M</span><span style="width: 9px; height: 9px; border-radius: 2px; background: #EAE2D7; color: #111; font-size: 7px; font-weight: 700; display: flex; align-items: center; justify-content: center">B</span><span style="width: 9px; height: 9px; border-radius: 2px; background: #D7262E; color: #FFF; font-size: 7px; font-weight: 700; display: flex; align-items: center; justify-content: center">O</span><span style="width: 9px; height: 9px; border-radius: 2px; background: #D7262E; color: #FFF; font-size: 7px; font-weight: 700; display: flex; align-items: center; justify-content: center">O</span></span></span><span class="omb-pop" style="aspect-ratio: 1; border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; background: #F5A3A6; animation-delay: 1.25s"><span style="display: flex; flex-direction: column; line-height: 1"><span style="font-family: Unbounded, Inter, sans-serif; font-weight: 600; font-size: 22px; color: #111111">4</span><span style="font-size: 8px; font-weight: 600; color: #111111">{{t.igDays}}</span></span></span><span class="omb-pop" style="aspect-ratio: 1; border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; background: #111111; animation-delay: 1.5s"><img src="75dd2721f39b8efc0aed4646783a3145.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"/></span><span class="omb-pop" style="aspect-ratio: 1; border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; background: #D7262E; animation-delay: 1.75s"><svg width="46" height="46" viewBox="0 0 160 160" aria-hidden="true"><path d="M80 60 a6 6 0 0 1 12 0 a12 12 0 0 1 -24 0 a18 18 0 0 1 36 0 a24 24 0 0 1 -48 0 a30 30 0 0 1 60 0 a36 36 0 0 1 -72 0" fill="none" stroke="#FFF1E0" stroke-width="11" stroke-linecap="round"></path><path d="M80 96 C79 122 62 140 46 152 M80 96 C81 122 98 140 114 152" fill="none" stroke="#FFF1E0" stroke-width="11" stroke-linecap="round"></path></svg></span><span class="omb-pop" style="aspect-ratio: 1; border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; background: #EAE2D7; animation-delay: 2.0s"><span style="width: 100%; height: 100%; display: flex"><span style="flex: 1; background: #CFC6BB"></span><span style="flex: 1; background: #D7262E"></span></span></span></div>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap">
+<h3 style="margin: 0; font-family: Unbounded, Inter, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1">{{ svc4.title }}</h3>
+<span style="font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid #E2D9CE; white-space: nowrap"><s style="opacity: 0.55; font-weight: 500">{{ svc4.old }}</s> {{ svc4.price }}</span>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; opacity: 0.8">{{ svc4.desc }}</p>
+</div>
+
+</div>
+</section>
+
+<section style="max-width: 1320px; margin: 0 auto; padding: 0 16px 112px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end">
+<h2 style="margin: 0; font-family: Unbounded, Inter, sans-serif; font-weight: 600; font-size: clamp(32px, 3.8vw, 55px); line-height: 0.98; letter-spacing: -0.02em">{{t.baTitle}}</h2>
+<p style="margin: 0; font-size: 16px; color: #6B5F57; max-width: 340px">{{t.baSub}}</p>
+</div>
+<div style="position: relative; border-radius: 32px; overflow: hidden; height: 520px; background: #D7262E">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #FFF1E0; text-align: center; padding: 24px">
+<svg width="140" height="140" viewBox="0 0 160 160" aria-hidden="true"><path d="M80 60 a6 6 0 0 1 12 0 a12 12 0 0 1 -24 0 a18 18 0 0 1 36 0 a24 24 0 0 1 -48 0 a30 30 0 0 1 60 0 a36 36 0 0 1 -72 0" fill="none" stroke="#FFF1E0" stroke-width="7" stroke-linecap="round"></path><path d="M80 96 C79 122 62 140 46 152 M80 96 C81 122 98 140 114 152" fill="none" stroke="#FFF1E0" stroke-width="7" stroke-linecap="round"></path></svg>
+<div style="font-size: 18px; font-weight: 600; max-width: 320px">{{t.baAfterPh}}</div>
+</div>
+<div style="position: absolute; top: 0; left: 0; bottom: 0; width: {{ baPct }}; overflow: hidden; background: #EAE2D7; border-right: 3px solid #FFFFFF">
+<div style="position: absolute; top: 0; left: 0; bottom: 0; width: min(1288px, calc(100vw - 32px)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #6B5F57; text-align: center">
+<div style="width: 140px; height: 140px; border-radius: 20px; border: 2px dashed #B8ABA0"></div>
+<div style="font-size: 18px; font-weight: 600">{{t.baBeforePh}}</div>
+</div>
+</div>
+<span style="position: absolute; top: 20px; left: 20px; background: #FFFFFF; color: #111111; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px">{{t.baBefore}}</span>
+<span style="position: absolute; top: 20px; right: 20px; background: #111111; color: #FFFFFF; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px">{{t.baAfter}}</span>
+</div>
+<label style="display: flex; align-items: center; gap: 14px; font-size: 14px; font-weight: 600">{{t.baDrag}}<input type="range" min="0" max="100" value="{{ ba }}" onChange="{{ onBa }}" aria-label="{{t.baDrag}}" style="flex: 1; accent-color: #D7262E; min-height: 44px"></label>
+</section>
+
+<section id="proceso" style="background: #111111; color: #F6F1EA">
+<div style="max-width: 1320px; margin: 0 auto; padding: 112px 16px; display: flex; flex-direction: column; gap: 56px">
+<h2 style="margin: 0; font-family: Unbounded, Inter, sans-serif; font-weight: 600; font-size: clamp(32px, 3.8vw, 55px); line-height: 0.98; letter-spacing: -0.02em; max-width: 820px">{{t.procTitle}}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0; border-top: 1px solid #3B3434">
+<sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
+<div style="padding: 28px 24px 8px 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; font-size: 14px; color: #A8998C"><span>{{ st.n }}</span><span style="color: #F5A3A6">{{ st.time }}</span></div>
+<h3 style="margin: 0; font-family: Unbounded, Inter, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">{{ st.title }}</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #CDBFB2">{{ st.desc }}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="portfolio" style="max-width: 1320px; margin: 0 auto; padding: 112px 16px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end">
+<h2 style="margin: 0; font-family: Unbounded, Inter, sans-serif; font-weight: 600; font-size: clamp(32px, 3.8vw, 55px); line-height: 0.98; letter-spacing: -0.02em">{{t.workTitle}}</h2>
+<a href="https://instagram.com/omboo.studio" style="font-weight: 600; font-size: 15px; border: 1px solid #111111; border-radius: 999px; padding: 12px 18px; text-decoration: none">{{t.workIg}}</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px">
+<figure style="grid-column: 1 / -1; margin: 0; background: #111111; color: #F6F1EA; border-radius: 24px; overflow: hidden; display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 600px; min-width: 0; display: flex; align-items: center; padding: 24px; box-sizing: border-box; background: #0A0A0A">
+<video src="85ac01003621124cc6d0d62cf4c9882c.mp4" poster="464908233b2272a935fc222d09743cd9.jpg" controls muted loop playsinline preload="metadata" aria-label="{{t.featTitle}}" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; display: block; background: #000000"></video>
+</div>
+<figcaption style="flex: 999 1 300px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px; background: #D7262E; color: #FFFFFF">{{t.featTag}}</span>
+<div style="font-family: Unbounded, Inter, sans-serif; font-size: 34px; font-weight: 600; letter-spacing: -0.02em; line-height: 1">EsperaBé</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #CDBFB2; max-width: 560px">{{t.featDesc}}</p>
+</figcaption>
+</figure>
+<figure style="grid-column: 1 / -1; margin: 0; background: #3B0A14; color: #F6F1EA; border-radius: 24px; overflow: hidden; display: flex; flex-wrap: wrap-reverse; align-items: stretch">
+<figcaption style="flex: 999 1 420px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px; background: #C9A45C; color: #111111">{{t.viniqTag}}</span>
+<div style="font-family: Unbounded, Inter, sans-serif; font-size: 34px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; color: #E2C482">VINIQ</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #E6D5C3; max-width: 560px">{{t.viniqDesc}}</p>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; color: #CDBFB2">{{t.viniqPick}}</span>
+<div role="group" aria-label="{{t.viniqPick}}" style="display: flex; flex-wrap: wrap; gap: 8px">
+<button onClick="{{ setAccAr }}" aria-pressed="{{ accIsAr }}" style="border: 1px solid #4A4040; border-radius: 999px; padding: 10px 16px; min-height: 44px; font-weight: 600; font-size: 14px; cursor: pointer; background: {{ accArBg }}; color: {{ accArFg }}">{{t.accAr}}</button>
+<button onClick="{{ setAccEs }}" aria-pressed="{{ accIsEs }}" style="border: 1px solid #4A4040; border-radius: 999px; padding: 10px 16px; min-height: 44px; font-weight: 600; font-size: 14px; cursor: pointer; background: {{ accEsBg }}; color: {{ accEsFg }}">{{t.accEs}}</button>
+</div>
+</div>
+</figcaption>
+<div style="flex: 1 1 300px; display: flex; justify-content: center; align-items: center; padding: 24px; box-sizing: border-box; background: #2A060E">
+<video src="{{ viniqSrc }}" poster="230d0e67db777603a1e64575544b7075.jpg" controls autoplay muted loop playsinline preload="metadata" aria-label="VINIQ" style="width: 100%; max-width: 340px; aspect-ratio: 9 / 16; border-radius: 18px; background: #111111; display: block"></video>
+</div>
+</figure>
+<figure style="grid-column: 1 / -1; margin: 0; background: #D7262E; color: #FFF1E0; border-radius: 24px; overflow: hidden; display: flex; flex-wrap: wrap; align-items: stretch">
+<div style="flex: 1 1 300px; display: flex; justify-content: center; align-items: center; padding: 24px; box-sizing: border-box; background: #B81E26">
+<video src="{{ sixSrc }}" poster="268a5a1b9dd929f6cb470c110267c3a5.jpg" controls autoplay muted loop playsinline preload="metadata" aria-label="{{t.sixTitle}}" style="width: 100%; max-width: 340px; aspect-ratio: 9 / 16; border-radius: 18px; background: #111111; display: block"></video>
+</div>
+<figcaption style="flex: 999 1 420px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px; background: #111111; color: #FFF1E0">{{t.sixTag}}</span>
+<div style="font-family: Unbounded, Inter, sans-serif; font-size: 34px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05">{{t.sixTitle}}</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #FFE3DA; max-width: 560px">{{t.sixDesc}}</p>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; color: #FFE3DA">{{t.sixPick}}</span>
+<div role="group" aria-label="{{t.sixPick}}" style="display: flex; flex-wrap: wrap; gap: 8px">
+<button onClick="{{ setSixEs }}" aria-pressed="{{ sixIsEs }}" style="border: 1px solid #111111; border-radius: 999px; padding: 10px 16px; min-height: 44px; font-weight: 600; font-size: 14px; cursor: pointer; background: {{ sixEsBg }}; color: {{ sixEsFg }}">Castellano</button>
+<button onClick="{{ setSixCa }}" aria-pressed="{{ sixIsCa }}" style="border: 1px solid #111111; border-radius: 999px; padding: 10px 16px; min-height: 44px; font-weight: 600; font-size: 14px; cursor: pointer; background: {{ sixCaBg }}; color: {{ sixCaFg }}">Català</button>
+<button onClick="{{ setSixEn }}" aria-pressed="{{ sixIsEn }}" style="border: 1px solid #111111; border-radius: 999px; padding: 10px 16px; min-height: 44px; font-weight: 600; font-size: 14px; cursor: pointer; background: {{ sixEnBg }}; color: {{ sixEnFg }}">English</button>
+</div>
+</div>
+</figcaption>
+</figure>
+<figure style="grid-column: 1 / -1; margin: 0; background: #1C1C1E; color: #F6F1EA; border-radius: 24px; overflow: hidden; display: flex; flex-wrap: wrap-reverse; align-items: stretch">
+<figcaption style="flex: 999 1 420px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px; background: #2E4F9E; color: #FFF1E0">{{t.ketalTag}}</span>
+<div style="font-family: 'Crimson Text', Georgia, 'Times New Roman', serif; font-size: 52px; font-weight: 400; letter-spacing: -0.01em; line-height: 1; color: #FFF1E0">ketal</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #CFCBC6; max-width: 560px">{{t.ketalDesc}}</p>
+</figcaption>
+<div style="flex: 1 1 300px; display: flex; justify-content: center; align-items: center; padding: 24px; box-sizing: border-box; background: #121214">
+<video src="9f27e41f654585c96535995dee1d06ec.mp4" poster="9b7478bdcd9fa0f462a14466372197b3.jpg" controls autoplay muted loop playsinline preload="metadata" aria-label="ketal" style="width: 100%; max-width: 340px; aspect-ratio: 9 / 16; border-radius: 18px; background: #111111; display: block"></video>
+</div>
+</figure>
+</div>
+</section>
+
+<sc-if value="{{ showSocial }}" hint-placeholder-val="{{ false }}">
+<section style="border-top: 1px solid #E2D9CE">
+<div style="max-width: 1320px; margin: 0 auto; padding: 56px 16px; display: flex; flex-direction: column; gap: 24px">
+<div style="font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 999px; background: #D7262E"></span>{{t.brandsTitle}}</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
+<sc-for list="{{ brandSlots }}" as="b" hint-placeholder-count="6">
+<div style="height: 88px; border: 1px dashed #CDBFB2; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: #8A7D72">{{ b }}</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1320px; margin: 0 auto; padding: 56px 16px 112px; display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-family: Unbounded, Inter, sans-serif; font-weight: 600; font-size: clamp(32px, 3.8vw, 55px); line-height: 0.98; letter-spacing: -0.02em">{{t.testiTitle}}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px">
+<sc-for list="{{ testis }}" as="q" hint-placeholder-count="3">
+<figure style="margin: 0; background: {{ q.bg }}; color: {{ q.fg }}; border-radius: 24px; padding: 28px; min-height: 260px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 24px">
+<blockquote style="margin: 0; font-family: Inter, sans-serif; font-size: 24px; line-height: 1.25; letter-spacing: -0.01em">“{{t.testiPh}}”</blockquote>
+<figcaption style="display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600"><span style="width: 40px; height: 40px; border-radius: 999px; background: {{ q.dot }}"></span>{{t.testiName}}</figcaption>
+</figure>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<section id="nosotros" style="border-top: 1px solid #E2D9CE">
+<div style="max-width: 1320px; margin: 0 auto; padding: 112px 16px; display: flex; flex-wrap: wrap; gap: 40px 64px">
+<div style="flex: 1 1 220px; font-size: 14px; font-weight: 500; display: flex; align-items: flex-start; gap: 8px"><span style="width: 8px; height: 8px; margin-top: 6px; border-radius: 999px; background: #D7262E"></span>{{t.aboutKicker}}</div>
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+<p style="margin: 0; font-family: Inter, sans-serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.08; letter-spacing: -0.03em">{{t.aboutBig}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 17px; font-weight: 600">{{t.about1T}}</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A322D">{{t.about1}}</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 17px; font-weight: 600">{{t.about2T}}</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A322D">{{t.about2}}</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 17px; font-weight: 600">{{t.about3T}}</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A322D">{{t.about3}}</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="faq" style="border-top: 1px solid #E2D9CE">
+<div style="max-width: 1320px; margin: 0 auto; padding: 112px 16px; display: flex; flex-wrap: wrap; gap: 40px 64px">
+<h2 style="flex: 1 1 300px; margin: 0; font-family: Unbounded, Inter, sans-serif; font-weight: 600; font-size: clamp(32px, 3.8vw, 55px); line-height: 0.98; letter-spacing: -0.02em">FAQ</h2>
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; border-top: 1px solid #D5CABD">
+<sc-for list="{{ faqs }}" as="f" hint-placeholder-count="6">
+<div style="border-bottom: 1px solid #D5CABD">
+<button onClick="{{ f.toggle }}" aria-expanded="{{ f.open }}" style="width: 100%; background: transparent; border: 0; color: #111111; text-align: left; padding: 24px 0; min-height: 44px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 20px; font-weight: 500; cursor: pointer">
+<span>{{ f.q }}</span><span aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 999px; background: {{ f.iconBg }}; color: {{ f.iconFg }}; display: flex; align-items: center; justify-content: center; font-size: 20px">{{ f.icon }}</span>
+</button>
+<sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0 0 24px; font-size: 17px; line-height: 1.6; color: #3A322D; max-width: 720px">{{ f.a }}</p>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="contacto" style="max-width: 1320px; margin: 0 auto; padding: 0 16px 16px">
+<div style="background: #D7262E; color: #FFFFFF; border-radius: 32px; padding: 56px 32px; display: flex; flex-wrap: wrap; gap: 40px 56px">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px">
+<h2 style="margin: 0; font-family: Unbounded, Inter, sans-serif; font-weight: 600; font-size: clamp(35px, 4.1vw, 64px); line-height: 0.95; letter-spacing: -0.02em">{{t.ctTitle}}</h2>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 18px; line-height: 1.5; max-width: 440px">{{t.ctSub}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="mailto:hello@omboo.studio" style="background: #FFFFFF; color: #111111; text-decoration: none; font-weight: 600; padding: 12px 18px; border-radius: 999px">hello@omboo.studio</a>
+<a href="https://instagram.com/omboo.studio" style="border: 1px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 12px 18px; border-radius: 999px">@omboo.studio</a>
+</div>
+</div>
+</div>
+<div style="flex: 1 1 440px; background: #FFFFFF; color: #111111; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 56px 10px; text-align: center; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: Unbounded, Inter, sans-serif; font-size: 29px; font-weight: 600; letter-spacing: -0.02em">{{t.sentTitle}}</div>
+<div style="font-size: 16px; color: #6B5F57">{{t.sentSub}}</div>
+</div>
+</sc-if>
+<sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">{{t.fName}}<input type="text" style="background: #F6F1EA; border: 1px solid #E2D9CE; border-radius: 12px; padding: 13px; font-size: 16px; min-height: 46px; box-sizing: border-box"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">{{t.fBrand}}<input type="text" style="background: #F6F1EA; border: 1px solid #E2D9CE; border-radius: 12px; padding: 13px; font-size: 16px; min-height: 46px; box-sizing: border-box"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Email<input type="email" style="background: #F6F1EA; border: 1px solid #E2D9CE; border-radius: 12px; padding: 13px; font-size: 16px; min-height: 46px; box-sizing: border-box"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">{{t.fService}}<select style="background: #F6F1EA; border: 1px solid #E2D9CE; border-radius: 12px; padding: 13px; font-size: 16px; min-height: 46px">
+<sc-for list="{{ services }}" as="s" hint-placeholder-count="5"><option>{{ s.title }}</option></sc-for>
+<option>{{t.fOther}}</option>
+</select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">{{t.fMsg}}<textarea rows="4" style="background: #F6F1EA; border: 1px solid #E2D9CE; border-radius: 12px; padding: 13px; font-size: 16px; resize: vertical"></textarea></label>
+<p style="margin: 0; font-size: 13px; color: #6B5F57">{{t.privNote}} <a href="legal.html#privacidad" style="color: #B01E25">{{t.privLink}}</a>.</p>
+<button onClick="{{ send }}" style="border: 0; background: #111111; color: #FFFFFF; font-weight: 600; font-size: 16px; padding: 16px; min-height: 52px; border-radius: 999px; cursor: pointer">{{t.fSend}} →</button>
+</sc-if>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1320px; margin: 0 auto; padding: 16px 16px 0">
+<div style="background: #111111; color: #F6F1EA; border-radius: 32px; padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: Unbounded, Inter, sans-serif; font-weight: 600; font-size: 32px; line-height: 1; letter-spacing: -0.02em">{{t.nlTitle}}</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #CDBFB2">{{t.nlSub}}</p>
+</div>
+<sc-if value="{{ nlDone }}" hint-placeholder-val="{{ false }}"><div role="status" style="flex: 1 1 360px; font-size: 18px; font-weight: 600; color: #F5A3A6">{{t.nlOk}}</div></sc-if>
+<sc-if value="{{ nlOpen }}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1 1 400px; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end">
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">{{t.nlLabel}}<input type="email" style="background: #1F1A1A; border: 1px solid #3B3434; color: #F6F1EA; border-radius: 999px; padding: 13px 18px; font-size: 16px; min-height: 48px; box-sizing: border-box"></label>
+<button onClick="{{ nlSend }}" style="border: 0; background: #D7262E; color: #FFFFFF; font-weight: 600; font-size: 15px; padding: 14px 22px; min-height: 48px; border-radius: 999px; cursor: pointer">{{t.nlBtn}}</button>
+<p style="flex: 1 1 100%; margin: 0; font-size: 13px; color: #A8998C">{{t.nlNote}} <a href="legal.html#privacidad" style="color: #F5A3A6">{{t.privLink}}</a>.</p>
+</div>
+</sc-if>
+</div>
+</section>
+
+<footer style="max-width: 1320px; margin: 0 auto; padding: 48px 16px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; font-size: 14px; color: #6B5F57">
+<span>{{t.footer}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px"><a href="juegos.html">{{t.navGame}}</a><a href="https://instagram.com/omboo.studio">Instagram</a><a href="mailto:hello@omboo.studio">Email</a><a href="legal.html#aviso">{{t.legalAviso}}</a><a href="legal.html#privacidad">{{t.legalPriv}}</a><a href="legal.html#cookies">{{t.legalCookies}}</a><button onClick="{{ openCookies }}" style="border: 0; background: transparent; padding: 0; font-size: 14px; color: #6B5F57; text-decoration: underline; cursor: pointer">{{t.cookieConfig}}</button></div>
+</div>
+<svg viewBox="0 0 500 180" role="img" aria-label="OMBOO" style="width: 100%; height: auto"><g fill="none" stroke="#111111" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="45" cy="90" rx="36" ry="80"></ellipse><path d="M45 48 L45 132"></path><path d="M100 170 L100 12 L186 12 L186 170 M143 12 L143 118"></path><path d="M210 170 L210 12 L258 12 L258 72 L288 96 L288 170 Z"></path><ellipse cx="350" cy="90" rx="36" ry="80"></ellipse><path d="M350 48 L350 132"></path><ellipse cx="450" cy="90" rx="36" ry="80"></ellipse><path d="M450 48 L450 132"></path></g></svg>
+</footer>
+<sc-if value="{{ showCookies }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Cookies" style="position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 20; max-width: 560px; margin: 0 auto; background: #111111; color: #F6F1EA; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 20px 40px rgba(0,0,0,0.25)">
+<p style="margin: 0; font-size: 15px; line-height: 1.5">{{t.cookieText}} <a href="legal.html#cookies" style="color: #F5A3A6">{{t.legalCookies}}</a>.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button onClick="{{ acceptCookies }}" style="flex: 1 1 140px; border: 0; background: #D7262E; color: #FFFFFF; font-weight: 600; font-size: 15px; padding: 13px; min-height: 46px; border-radius: 999px; cursor: pointer">{{t.cookieAccept}}</button>
+<button onClick="{{ rejectCookies }}" style="flex: 1 1 140px; border: 1px solid #4A4040; background: transparent; color: #F6F1EA; font-weight: 600; font-size: 15px; padding: 13px; min-height: 46px; border-radius: 999px; cursor: pointer">{{t.cookieReject}}</button>
+</div>
+</div>
+</sc-if>
+</div>
+</template>
+<script src="dc-lite.js"></script>
+<script>
+
+var T = {
+ca: {
+featTag:'Concepte d’anunci · Personatge de marca', featTitle:'Anunci EsperaBé', featDesc:'Anunci de concepte per a una app inventada. Un personatge creat des de zero. Amb rastreig 360° i seguiment de càmera manté la mateixa cara, roba i gestos a cada pla, sense incongruències.',
+menu:'Menú', privNote:'En enviar acceptes que fem servir les teves dades per respondre’t, segons la', privLink:'Política de privacitat', nlNote:'Et pots donar de baixa quan vulguis. Més info a la', legalAviso:'Avís legal', legalPriv:'Privacitat', legalCookies:'Política de galetes', cookieConfig:'Configurar galetes', cookieText:'Fem servir emmagatzematge tècnic per recordar el teu idioma i la teva ratxa del joc, i galetes analítiques només si les acceptes. Més info a la', cookieAccept:'Acceptar', cookieReject:'Rebutjar',
+baTitle:'Abans i després', baSub:'Arrossega per veure com canvia una foto de producte normal.', baBefore:'Foto original', baAfter:'Amb OMBOO', baBeforePh:'La teva foto del producte', baAfterPh:'La mateixa foto, en un escenari creat per nosaltres', baDrag:'Comparar',
+brandsTitle:'Marques que confien en nosaltres', brandPh:'La teva marca aquí', testiTitle:'El que diuen els nostres clients', testiPh:'[Testimoni del primer client]', testiName:'[Nom · Marca]',
+nlTitle:'Idees d’anuncis a la teva safata d’entrada', nlSub:'Un cop al mes: tendències, trucs i anuncis que funcionen. Sense correu brossa.', nlLabel:'El teu correu', nlBtn:'Subscriure’m', nlOk:'Fet! T’escriurem aviat.',
+navGame:'Joocs', navServices:'Serveis', navProcess:'Procés', navWork:'Portfoli', navAbout:'Nosaltres', navCta:'Parlem',
+sixTag:'Concepte · Personatge i plans', sixTitle:'6 plans a partir d’1', sixDesc:'El noi, l’habitació i la webcam els hem creat des de zero. Després, d’aquest únic pla en traiem sis angles nous: mateixa habitació, mateixa llum, sense tornar a gravar.', sixPick:'Idioma de la veu', ketalTag:'Anunci conceptual · Marca fictícia · 17 s', ketalDesc:'Anunci vertical per a una marca de texans inventada. Metro de París, estètica dels 70 i una sola regla: tot en gris menys els texans. Plans, música i color fets des de zero, sense mostrar ni una cara.',  svcSoon:'La teva marca, aquí', svcConcept:'Concepte · Properament', svcScenes:'Una foto, quatre escenaris', svcPack:'2 anuncis al mes + xarxes', svcFollowers:'Publicant aquesta setmana', wallTitle:'El que surt de l’estudi', wallSub:'Anuncis, personatges i conceptes. Passa el ratolí per aturar la cinta.', wallSoon:'Concepte · Properament', w0:'Gelateria de barri', w1:'Cafè d’especialitat', w2:'Sabatilles', w3:'Cosmètica natural', w4:'Celler familiar', w5:'Estudi de ioga', viniqTag:'Anunci · App fictícia · 15 s', viniqDesc:'Anunci vertical per a una app de jocs sobre vi. Personatges i plans creats des de zero, idèntics de pla a pla, amb interfície animada, música original i veu. Vam fer dues versions per a dos mercats.', viniqPick:'Tria la versió', accAr:'Accent argentí', accEs:'Accent castellà', igBio:'Estudi creatiu · Barcelona', igDays:'dies', heroKicker:'Estudi creatiu · Barcelona', heroTitle:'Fem ombra.',
+heroSub:'Un estudi creatiu per a marques. Idees pròpies convertides en anuncis, personatges, fotos de producte i xarxes que la gent mira fins al final.',
+heroCta1:'Què necessites?', heroCta2:'Juga als nostres 4 Joocs',
+stat1:'dies com a màxim, de la idea a l’anunci', stat2:'rodatges, càmeres o actors', stat3:'pensat per al feed', reelCaption:'Reel d’exemple · Producte inventat',
+servicesAria:'Serveis', svcTitle:'Tot el que la teva marca necessita per lluir a les xarxes.', svcSub:'Preus de llançament fins al 31 de gener. Cada projecte es pressuposta a mida.',
+gameCardTitle:'Joocs', gameCardSub:'4 jocs gratuïts, nous cada dia: paraula del dia, A fons, A ull i Críptic.', gameCardCta:'Jugar',
+procTitle:'De la idea a l’anunci publicat, en 4 dies com a màxim.',
+workTitle:'Portfoli', workIg:'Veure a Instagram →', workPh:'Properament',
+aboutKicker:'Sobre OMBOO', aboutBig:'Som un estudi creatiu a Barcelona. Les idees són nostres; la tecnologia, IA inclosa, és l’eina. Natura, matemàtiques i molta curiositat.',
+about1T:'L’ombú', about1:'L’arbre de la pampa que fa ombra a tothom i no para mai de créixer. Així volem que creixin les marques amb què treballem.',
+about2T:'L’espiral', about2:'Una iteració matemàtica: la mateixa idea que fa créixer els arbres i els fractals, i les bones idees.',
+about3T:'La doble O', about3:'Fa que el nom es llegeixi i es pronunciï igual en qualsevol idioma, com els nostres anuncis.',
+ctTitle:'Què creem junts?', ctSub:'Explica’ns què vens i a qui. Et responem en menys de 24 hores amb idees i un pressupost.',
+fName:'Nom', fBrand:'Marca', fService:'Què necessites?', fOther:'Una altra cosa', fMsg:'Explica’ns la teva idea', fSend:'Enviar',
+sentTitle:'Rebut!', sentSub:'T’escrivim en menys de 24 hores.',
+footer:'© 2026 OMBOO · Fem ombra. · Barcelona'
+},
+es: {
+featTag:'Concepto de anuncio · Personaje de marca', featTitle:'Anuncio EsperaBé', featDesc:'Anuncio de concepto para una app inventada. Un personaje creado desde cero. Con rastreo 360° y seguimiento de cámara mantiene la misma cara, ropa y gestos en cada plano, sin incongruencias.',
+menu:'Menú', privNote:'Al enviar aceptas que usemos tus datos para responderte, según la', privLink:'Política de privacidad', nlNote:'Puedes darte de baja cuando quieras. Más info en la', legalAviso:'Aviso legal', legalPriv:'Privacidad', legalCookies:'Política de cookies', cookieConfig:'Configurar cookies', cookieText:'Usamos almacenamiento técnico para recordar tu idioma y tu racha del juego, y cookies analíticas solo si las aceptas. Más info en la', cookieAccept:'Aceptar', cookieReject:'Rechazar',
+baTitle:'Antes y después', baSub:'Arrastra para ver cómo cambia una foto de producto normal.', baBefore:'Foto original', baAfter:'Con OMBOO', baBeforePh:'Tu foto del producto', baAfterPh:'La misma foto, en un escenario creado por nosotros', baDrag:'Comparar',
+brandsTitle:'Marcas que confían en nosotros', brandPh:'Tu marca aquí', testiTitle:'Lo que dicen nuestros clientes', testiPh:'[Testimonio del primer cliente]', testiName:'[Nombre · Marca]',
+nlTitle:'Ideas de anuncios en tu bandeja de entrada', nlSub:'Una vez al mes: tendencias, trucos y anuncios que funcionan. Sin spam.', nlLabel:'Tu email', nlBtn:'Suscribirme', nlOk:'¡Listo! Te escribiremos pronto.',
+navGame:'Juegoos', navServices:'Servicios', navProcess:'Proceso', navWork:'Portfolio', navAbout:'Nosotros', navCta:'Hablemos',
+sixTag:'Concepto · Personaje y planos', sixTitle:'6 planos a partir de 1', sixDesc:'El chico, la habitación y la webcam los creamos desde cero. Después, de ese único plano sacamos seis ángulos nuevos: misma habitación, misma luz, sin volver a grabar.', sixPick:'Idioma de la voz', ketalTag:'Anuncio conceptual · Marca ficticia · 17 s', ketalDesc:'Anuncio vertical para una marca de vaqueros inventada. Metro de París, estética de los 70 y una sola regla: todo en gris menos los vaqueros. Planos, música y color hechos desde cero, sin mostrar ni una cara.',  svcSoon:'Tu marca, aquí', svcConcept:'Concepto · Próximamente', svcScenes:'Una foto, cuatro escenarios', svcPack:'2 anuncios al mes + redes', svcFollowers:'Publicando esta semana', wallTitle:'Lo que sale del estudio', wallSub:'Anuncios, personajes y conceptos. Pasa el ratón para parar la cinta.', wallSoon:'Concepto · Próximamente', w0:'Heladería de barrio', w1:'Café de especialidad', w2:'Zapatillas', w3:'Cosmética natural', w4:'Bodega familiar', w5:'Estudio de yoga', viniqTag:'Anuncio · App ficticia · 15 s', viniqDesc:'Anuncio vertical para una app de juegos sobre vino. Personajes y planos creados desde cero, mantenidos idénticos de plano a plano, con interfaz animada, música original y voz. Hicimos dos versiones para dos mercados.', viniqPick:'Elige la versión', accAr:'Acento argentino', accEs:'Acento castellano', igBio:'Estudio creativo · Barcelona', igDays:'días', heroKicker:'Estudio creativo · Barcelona', heroTitle:'Hacemos sombra.',
+heroSub:'Un estudio creativo para marcas. Ideas propias convertidas en anuncios, personajes, fotos de producto y redes que la gente mira hasta el final.',
+heroCta1:'¿Qué necesitas?', heroCta2:'Juega a nuestros 4 Juegoos',
+stat1:'días como máximo, de la idea al anuncio', stat2:'rodajes, cámaras o actores', stat3:'pensado para el feed', reelCaption:'Reel de ejemplo · Producto inventado',
+servicesAria:'Servicios', svcTitle:'Todo lo que tu marca necesita para verse en redes.', svcSub:'Precios de lanzamiento hasta el 31 de enero. Cada proyecto se presupuesta a medida.',
+gameCardTitle:'Juegoos', gameCardSub:'4 juegos gratis, nuevos cada día: palabra del día, A fondo, Al ojo y Críptico.', gameCardCta:'Jugar',
+procTitle:'De la idea al anuncio publicado, en 4 días como máximo.',
+workTitle:'Portfolio', workIg:'Ver en Instagram →', workPh:'Próximamente',
+aboutKicker:'Sobre OMBOO', aboutBig:'Somos un estudio creativo en Barcelona. Las ideas son nuestras; la tecnología, IA incluida, es la herramienta. Naturaleza, matemática y mucha curiosidad.',
+about1T:'El ombú', about1:'El árbol de la pampa que da sombra a todos y nunca deja de crecer. Así queremos que crezcan las marcas con las que trabajamos.',
+about2T:'La espiral', about2:'Una iteración matemática: la misma idea que hace crecer a los árboles y a los fractales, y las buenas ideas.',
+about3T:'La doble O', about3:'Hace que el nombre se lea y se pronuncie igual en cualquier idioma, como nuestros anuncios.',
+ctTitle:'¿Qué creamos juntos?', ctSub:'Cuéntanos qué vendes y a quién. Te respondemos en menos de 24 horas con ideas y un presupuesto.',
+fName:'Nombre', fBrand:'Marca', fService:'¿Qué necesitas?', fOther:'Otra cosa', fMsg:'Cuéntanos tu idea', fSend:'Enviar',
+sentTitle:'¡Recibido!', sentSub:'Te escribimos en menos de 24 horas.',
+footer:'© 2026 OMBOO · Hacemos sombra. · Barcelona'
+},
+en: {
+featTag:'Ad concept · Brand character', featTitle:'EsperaBé ad', featDesc:'Concept ad for a made-up app. A character built from scratch. With 360° tracking and camera tracking, the same face, clothes and gestures hold in every shot, with no inconsistencies.',
+menu:'Menu', privNote:'By sending, you agree that we use your data to reply to you, as described in our', privLink:'Privacy policy', nlNote:'Unsubscribe anytime. More info in our', legalAviso:'Legal notice', legalPriv:'Privacy', legalCookies:'Cookie policy', cookieConfig:'Cookie settings', cookieText:'We use technical storage to remember your language and game streak, and analytics cookies only if you accept them. More info in our', cookieAccept:'Accept', cookieReject:'Reject',
+baTitle:'Before & after', baSub:'Drag to see how a plain product photo changes.', baBefore:'Original photo', baAfter:'With OMBOO', baBeforePh:'Your product photo', baAfterPh:'The same photo, in a setting we created', baDrag:'Compare',
+brandsTitle:'Brands that trust us', brandPh:'Your brand here', testiTitle:'What our clients say', testiPh:'[First client testimonial]', testiName:'[Name · Brand]',
+nlTitle:'Ad ideas in your inbox', nlSub:'Once a month: trends, tricks and ads that work. No spam.', nlLabel:'Your email', nlBtn:'Subscribe', nlOk:'Done! We’ll be in touch soon.',
+navGame:'Games', navServices:'Services', navProcess:'Process', navWork:'Work', navAbout:'About', navCta:'Let’s talk',
+sixTag:'Concept · Character & shots', sixTitle:'6 shots from 1', sixDesc:'We created the guy, the room and the webcam from scratch. Then, from that single shot, we made six new angles: same room, same light, no reshoot.', sixPick:'Voice language', ketalTag:'Concept ad · Fictional brand · 17 s', ketalDesc:'Vertical ad for a made-up denim brand. Paris metro, a 70s look and one rule: everything grey except the jeans. Shots, music and colour built from scratch, without showing a single face.',  svcSoon:'Your brand, here', svcConcept:'Concept · Coming soon', svcScenes:'One photo, four settings', svcPack:'2 ads a month + social', svcFollowers:'Posting this week', wallTitle:'Out of the studio', wallSub:'Ads, characters and concepts. Hover to pause the reel.', wallSoon:'Concept · Coming soon', w0:'Neighbourhood ice cream', w1:'Specialty coffee', w2:'Sneakers', w3:'Natural skincare', w4:'Family winery', w5:'Yoga studio', viniqTag:'Ad · Fictional app · 15 s', viniqDesc:'Vertical ad for a wine trivia game app. Characters and shots built from scratch and kept identical from shot to shot, with animated UI, original music and voice-over. We made two versions for two markets.', viniqPick:'Pick a version', accAr:'Argentine accent', accEs:'Castilian accent', igBio:'Creative studio · Barcelona', igDays:'days', heroKicker:'Creative studio · Barcelona', heroTitle:'We cast a long shadow.',
+heroSub:'A creative studio for brands. Original ideas turned into ads, characters, product photos and social content people watch till the end.',
+heroCta1:'What do you need?', heroCta2:'Play our 4 games',
+stat1:'days max, from idea to ad', stat2:'shoots, cameras or actors', stat3:'built for the feed', reelCaption:'Sample reel · Made-up product',
+servicesAria:'Services', svcTitle:'Everything your brand needs to show up on social.', svcSub:'Launch prices until 31 January. Every project is quoted to fit.',
+gameCardTitle:'Games', gameCardSub:'4 free games, new every day: word of the day, Deep dive, By eye and Cryptic.', gameCardCta:'Play',
+procTitle:'From idea to published ad, in 4 days max.',
+workTitle:'Work', workIg:'See on Instagram →', workPh:'Coming soon',
+aboutKicker:'About OMBOO', aboutBig:'We’re a creative studio in Barcelona. The ideas are ours; technology, AI included, is the tool. Nature, maths and a lot of curiosity.',
+about1T:'The ombú', about1:'The tree of the Argentine pampas that shades everyone and never stops growing. That’s how we want our clients’ brands to grow.',
+about2T:'The spiral', about2:'A mathematical iteration: the same idea that makes trees and fractals grow, and good ideas.',
+about3T:'The double O', about3:'It makes the name read and sound the same in any language, just like our ads.',
+ctTitle:'What shall we create together?', ctSub:'Tell us what you sell and who to. We reply within 24 hours with ideas and a quote.',
+fName:'Name', fBrand:'Brand', fService:'What do you need?', fOther:'Something else', fMsg:'Tell us your idea', fSend:'Send',
+sentTitle:'Got it!', sentSub:'We’ll write back within 24 hours.',
+footer:'© 2026 OMBOO · We cast a long shadow. · Barcelona'
+}
+};
+var PRICES = [[129, 249], [149, 299], [79, 149], [399, 690, 1], [290, 450, 1]];
+var SERVICES = {
+ca: [['Reels i TikToks','Anuncis verticals curts, amb guió, personatges, música i subtítols, a punt per publicar.'],['Personatge de marca','Un personatge propi, dissenyat des de zero, amb cara, veu i personalitat, que protagonitza els teus anuncis.'],['Fotos de producte','El teu producte en qualsevol escenari, per a catàleg, web o anuncis, sense sessió de fotos.'],['Pack mensual','Contingut constant: 2 anuncis al mes i gestió de les xarxes alineada amb els anuncis.'],['Gestió de xarxes','Publiquem i cuidem el teu perfil perquè els anuncis i el feed parlin el mateix idioma.']],
+es: [['Reels y TikToks','Anuncios verticales cortos, con guion, personajes, música y subtítulos, listos para publicar.'],['Personaje de marca','Un personaje propio, diseñado desde cero, con cara, voz y personalidad, que protagoniza tus anuncios.'],['Fotos de producto','Tu producto en cualquier escenario, para catálogo, web o anuncios, sin sesión de fotos.'],['Pack mensual','Contenido constante: 2 anuncios al mes y gestión de redes alineada con los anuncios.'],['Gestión de redes','Publicamos y cuidamos tu perfil para que los anuncios y el feed hablen el mismo idioma.']],
+en: [['Reels & TikToks','Short vertical ads with script, characters, music and captions, ready to post.'],['Brand character','Your own character, designed from scratch, with a face, voice and personality, starring in your ads.'],['Product photos','Your product in any setting, for catalogue, web or ads, no photo shoot needed.'],['Monthly pack','Steady content: 2 ads a month plus social media management aligned with your ads.'],['Social media management','We post and care for your profile so your ads and feed speak the same language.']]
+};
+var STEPS = {
+ca: [['Brief','Ens expliques el teu producte, el teu públic i el teu objectiu, en una trucada curta o per escrit.','Dia 1'],['Idea i guió','Et proposem conceptes i el guió. En tries un i l’ajustem junts.','Dies 1–2'],['Producció','Creem personatges, escenes, veu i música, i ho editem amb subtítols.','Dies 2–3'],['Lliurament','Reps l’anunci a punt per publicar, amb una ronda de canvis inclosa.','Dia 4']],
+es: [['Brief','Nos cuentas tu producto, tu público y tu objetivo, en una llamada corta o por escrito.','Día 1'],['Idea y guion','Te proponemos conceptos y el guion. Eliges uno y lo ajustamos juntos.','Días 1–2'],['Producción','Creamos personajes, escenas, voz y música, y lo editamos con subtítulos.','Días 2–3'],['Entrega','Recibes el anuncio listo para publicar, con una ronda de cambios incluida.','Día 4']],
+en: [['Brief','Tell us about your product, audience and goal, in a quick call or in writing.','Day 1'],['Idea & script','We pitch concepts and the script. You pick one and we refine it together.','Days 1–2'],['Production','We create characters, scenes, voice and music, then edit with captions.','Days 2–3'],['Delivery','You get the ad ready to post, with one round of changes included.','Day 4']]
+};
+var FAQS = {
+ca: [['Quant triga un anunci?','Com a màxim 4 dies des que aproves la idea. Si és urgent, avisa’ns i mirem com accelerar-ho.'],['He d’enviar-vos el producte o gravar alguna cosa?','No cal. Amb bones fotos del teu producte n’hi ha prou per a la majoria d’anuncis.'],['Es nota que estan fets amb IA?','Busquem que semblin reals. Cuidem la llum, la pell, els moviments i el so perquè no semblin artificials.'],['Puc demanar canvis?','Sí. Cada anunci inclou una ronda d’ajustos, i el pack mensual té més marge.'],['De qui són els drets de l’anunci?','Teus. Un cop lliurat, el pots fer servir a les teves xarxes, la teva web i les teves campanyes de pagament.'],['Què és la paraula del dia?','El nostre joc gratuït: una paraula nova de 5 lletres cada dia, amb ratxa inclosa.']],
+es: [['¿Cuánto tarda un anuncio?','Como máximo 4 días desde que apruebas la idea. Si es urgente, avísanos y vemos cómo acelerarlo.'],['¿Tengo que enviaros el producto o filmar algo?','No hace falta. Con buenas fotos de tu producto alcanza para la mayoría de los anuncios.'],['¿Se nota que están hechos con IA?','Buscamos que se vean reales. Cuidamos la luz, la piel, los movimientos y el sonido para que no parezcan artificiales.'],['¿Puedo pedir cambios?','Sí. Cada anuncio incluye una ronda de ajustes, y el pack mensual tiene más margen.'],['¿De quién son los derechos del anuncio?','Tuyos. Al entregarlo, puedes usarlo en tus redes, tu web y tus campañas pagas.'],['¿Qué es la palabra del día?','Nuestro juego gratis: una palabra nueva de 5 letras cada día, con racha incluida.']],
+en: [['How long does an ad take?','4 days max from when you approve the idea. If it’s urgent, let us know and we’ll speed it up.'],['Do I need to send my product or film anything?','No. Good photos of your product are enough for most ads.'],['Do the ads look AI-made?','We aim for real. We care about light, skin, motion and sound so they don’t look artificial.'],['Can I ask for changes?','Yes. Every ad includes one round of tweaks, and the monthly pack has more room.'],['Who owns the ad?','You do. Once delivered, you can use it on your socials, website and paid campaigns.'],['What is the word of the day?','Our free game: a new 5-letter word every day, streak included.']]
+};
+var REELS = {ca:[['Llar','Producte'],['Moda','Personatge'],['Cosmètica','Foto'],['Menjar','Reel']], es:[['Hogar','Producto'],['Moda','Personaje'],['Cosmética','Foto'],['Comida','Reel']], en:[['Home','Product'],['Fashion','Character'],['Beauty','Photo'],['Food','Reel']]};
+var REEL_COL = [['#111111','#F6F1EA'],['#F5A3A6','#111111'],['#EAE2D7','#111111'],['#D7262E','#FFFFFF']];
+var SVC_COL = [['#111111','#F6F1EA','#111111','#4A4040'],['#FFFFFF','#111111','#E2D9CE','#E2D9CE'],['#FFFFFF','#111111','#E2D9CE','#E2D9CE'],['#F5A3A6','#111111','#F5A3A6','#111111'],['#FFFFFF','#111111','#E2D9CE','#E2D9CE']];
+function shadow(x, y) { var out = []; for (var i = 1; i <= 10; i++) { out.push((x * i / 10).toFixed(1) + 'px ' + (y * i / 10).toFixed(1) + 'px 0 #F5A3A6'); } return out.join(', '); }
+function loadLang() { try { return window.localStorage.getItem('omboo_lang') || 'es'; } catch (e) { return 'es'; } }
+
+class Component extends DCLogic {
+  constructor(props) { super(props); var ck = null; try { ck = window.localStorage.getItem('omboo_cookies'); } catch (e) {}
+    this.state = { lang: loadLang(), faqOpen: -1, sent: false, ba: 50, nl: false, menu: false, cookies: ck, sx: 8, sy: 8, acc: 'ar', six: null }; }
+  renderVals() {
+    var s = this.state, L = s.lang, t = T[L], self = this;
+    var mk = function(lng){ return function(){ try { window.localStorage.setItem('omboo_lang', lng); } catch (e) {} self.setState({ lang: lng }); }; };
+    var mq = SERVICES[L].map(function(x){ return x[0]; });
+    var svcs = SERVICES[L].map(function(x, i){ return { title: x[0], desc: x[1], old: PRICES[i][1] + ' €', price: ({es:'Desde ',ca:'Des de ',en:'From '}[L]) + PRICES[i][0] + ' €' + (PRICES[i][2] ? ({es:'/mes',ca:'/mes',en:'/mo'}[L]) : '') }; });
+    return {
+      t: t, setEs: mk('es'), setEn: mk('en'), isEs: L === 'es', isEn: L === 'en', isCa: L === 'ca', setCa: mk('ca'), caBg: L === 'ca' ? '#FFFFFF' : 'transparent',
+      esBg: L === 'es' ? '#FFFFFF' : 'transparent', enBg: L === 'en' ? '#FFFFFF' : 'transparent',
+      marquee: mq.concat(mq),
+      svc0: svcs[0], svc1: svcs[1], svc2: svcs[2], svc3: svcs[3], svc4: svcs[4],
+      wall0: t.w0, wall1: t.w1, wall2: t.w2, wall3: t.w3, wall4: t.w4, wall5: t.w5,
+      heroShadow: shadow(s.sx, s.sy),
+      viniqSrc: s.acc === 'es' ? '747e347e7c9d5ee920df0d2e1f5b1f63.mp4' : '8f2f04eca3b3c0d6da5889e300d73463.mp4', accIsAr: s.acc !== 'es', accIsEs: s.acc === 'es',
+      accArBg: s.acc !== 'es' ? '#C9A45C' : 'transparent', accArFg: s.acc !== 'es' ? '#111111' : '#F6F1EA',
+      accEsBg: s.acc === 'es' ? '#C9A45C' : 'transparent', accEsFg: s.acc === 'es' ? '#111111' : '#F6F1EA',
+      setAccAr: function(){ self.setState({ acc: 'ar' }); }, setSixEs: function(){ self.setState({ six: 'es' }); }, setSixCa: function(){ self.setState({ six: 'ca' }); }, setSixEn: function(){ self.setState({ six: 'en' }); },
+      sixSrc: ({ es: '45c3ab39b049feb64178f563d04c9196.mp4', ca: '63f06bfe9d0d2aaafee60d7ddf39f0f6.mp4', en: '4a79c380cca56824df37f5c66f9928c0.mp4' })[s.six || (['es','ca','en'].indexOf(s.lang) >= 0 ? s.lang : 'es')],
+      sixIsEs: (s.six || s.lang) === 'es', sixIsCa: (s.six || s.lang) === 'ca', sixIsEn: (s.six || s.lang) === 'en',
+      sixEsBg: (s.six || s.lang) === 'es' ? '#111111' : 'transparent', sixEsFg: (s.six || s.lang) === 'es' ? '#FFF1E0' : '#111111',
+      sixCaBg: (s.six || s.lang) === 'ca' ? '#111111' : 'transparent', sixCaFg: (s.six || s.lang) === 'ca' ? '#FFF1E0' : '#111111',
+      sixEnBg: (s.six || s.lang) === 'en' ? '#111111' : 'transparent', sixEnFg: (s.six || s.lang) === 'en' ? '#FFF1E0' : '#111111', setAccEs: function(){ self.setState({ acc: 'es' }); },
+      heroMove: function(e){ var r = e.currentTarget.getBoundingClientRect(); var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; var nx = Math.round(-x * 28), ny = Math.round(-y * 20 + 6); if (nx !== s.sx || ny !== s.sy) { if (self._raf) return; self._raf = requestAnimationFrame(function(){ self._raf = null; self.setState({ sx: nx, sy: ny }); }); } },
+      services: SERVICES[L].map(function(x, i){ var c = SVC_COL[i]; return { n: '0' + (i + 1), title: x[0], desc: x[1], old: PRICES[i][1] + ' €', price: ({es:'Desde ',ca:'Des de ',en:'From '}[L]) + PRICES[i][0] + ' €' + (PRICES[i][2] ? ({es:'/mes',ca:'/mes',en:'/mo'}[L]) : ''), span: i === 0 ? 'span 2' : 'auto', bg: c[0], fg: c[1], line: c[2], line2: c[3] }; }),
+      steps: STEPS[L].map(function(x, i){ return { n: '0' + (i + 1), title: x[0], desc: x[1], time: x[2] }; }),
+      reels: REELS[L].map(function(x, i){ return { tag: x[1], title: x[0], bg: REEL_COL[i][0], fg: REEL_COL[i][1] }; }),
+      faqs: FAQS[L].map(function(x, i){ var open = s.faqOpen === i; return { q: x[0], a: x[1], open: open, icon: open ? '–' : '+', iconBg: open ? '#D7262E' : '#EAE2D7', iconFg: open ? '#FFFFFF' : '#111111', toggle: function(){ self.setState({ faqOpen: open ? -1 : i }); } }; }),
+      ba: s.ba, baPct: s.ba + '%', onBa: function(e){ self.setState({ ba: +e.target.value }); },
+      brandSlots: [t.brandPh, t.brandPh, t.brandPh, t.brandPh, t.brandPh, t.brandPh],
+      testis: [{ bg: '#FFFFFF', fg: '#111111', dot: '#F5A3A6' }, { bg: '#F5A3A6', fg: '#111111', dot: '#D7262E' }, { bg: '#111111', fg: '#F6F1EA', dot: '#D7262E' }],
+      nlDone: s.nl, nlOpen: !s.nl, nlSend: function(){ self.setState({ nl: true }); },
+      showSocial: this.props.showSocial ?? false,
+      menuOpen: s.menu, toggleMenu: function(){ self.setState({ menu: !s.menu }); }, closeMenu: function(){ self.setState({ menu: false }); },
+      burgerPath: s.menu ? 'M3 1 L15 13 M15 1 L3 13' : 'M1 2 H17 M1 7 H17 M1 12 H17',
+      showCookies: !s.cookies,
+      acceptCookies: function(){ try { window.localStorage.setItem('omboo_cookies', 'accepted'); } catch (e) {} self.setState({ cookies: 'accepted' }); },
+      rejectCookies: function(){ try { window.localStorage.setItem('omboo_cookies', 'rejected'); } catch (e) {} self.setState({ cookies: 'rejected' }); },
+      openCookies: function(){ self.setState({ cookies: null }); },
+      sent: s.sent, notSent: !s.sent, send: function(){ self.setState({ sent: true }); }
+    };
+  }
+}
+
+DC.mount(Component);
+</script>
+</body>
+</html>
