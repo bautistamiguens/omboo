@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bautistamiguens.github.io/omboo/sitemap.xml
