@@ -5,9 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OMBOO · Estudio creativo</title>
 <meta name="description" content="OMBOO, estudio creativo en Barcelona. Anuncios, personajes y contenido para marcas.">
+<meta name="theme-color" content="#D7262E">
+<!-- Vista previa al compartir. Cuando omboo.studio esté activo, cambiar la URL base. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OMBOO">
+<meta property="og:title" content="OMBOO · Estudio creativo">
+<meta property="og:description" content="OMBOO, estudio creativo en Barcelona. Anuncios, personajes y contenido para marcas.">
+<meta property="og:url" content="https://bautistamiguens.github.io/omboo/">
+<meta property="og:image" content="https://bautistamiguens.github.io/omboo/img/og-omboo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OMBOO · Hacemos sombra.">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Unbounded:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 body{margin:0;background:#F6F1EA}
 a{color:inherit}a:hover{color:#D7262E}
@@ -40,6 +55,8 @@ input,textarea,select,button{font-family:inherit}
 @supports (animation-timeline: view()){.omb-rv{animation:omb-up linear both;animation-timeline:view();animation-range:entry 0% cover 22%}}
 @media (prefers-reduced-motion: reduce){.omb-wall-track,.omb-spin,.omb-spin-slow,.omb-bob,.omb-float,.omb-shadow,.omb-scenes,.omb-pop,.omb-beat,.omb-rv{animation:none !important}}
 @media (max-width: 700px){.omb-phone{width:31% !important}.omb-wall-card{width:160px !important}}
+@media (hover: none){.omb-hover-only{display:none}}
+@media (max-width: 480px){.omb-ck p{font-size:13px !important}}
 @keyframes omb-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (max-width: 900px){.omb-svc{grid-template-columns:1fr 1fr !important}.omb-svc-card{grid-column:auto !important}}
 @media (max-width: 600px){.omb-svc{grid-template-columns:1fr !important}}
@@ -49,6 +66,7 @@ input,textarea,select,button{font-family:inherit}
 </head>
 <body>
 <div id="dc-root"></div>
+<noscript><div style="max-width: 720px; margin: 0 auto; padding: 48px 16px; font-family: Inter, sans-serif; color: #111111"><h1 style="font-family: Unbounded, Inter, sans-serif">OMBOO · Hacemos sombra.</h1><p>Somos un estudio creativo en Barcelona. Hacemos anuncios, personajes, fotos de producto y contenido para redes, desde cero y en 4 días como máximo.</p><p>Escríbenos por Instagram: <a href="https://instagram.com/omboo.studio">@omboo.studio</a>.</p><p><a href="juegos.html">Juegos diarios</a> · <a href="legal.html">Aviso legal, privacidad y cookies</a></p><p>Activa JavaScript para ver la web completa.</p></div></noscript>
 <template id="dc-tpl">
 
 <div style="font-family: Inter, sans-serif; color: #111111; background: #F6F1EA; min-height: 100vh">
@@ -91,7 +109,7 @@ input,textarea,select,button{font-family:inherit}
 <section id="top" onMouseMove="{{ heroMove }}" style="max-width: 1320px; margin: 0 auto; padding: 56px 16px 24px; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; font-size: 14px; font-weight: 500">
 <span style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 999px; background: #D7262E"></span>{{t.heroKicker}}</span>
-<span style="color: #6B5F57">Barcelona · ES / CA / EN</span>
+<span style="color: #6B5F57">ES / CA / EN</span>
 </div>
 <h1 style="margin: 0; font-family: Unbounded, Inter, sans-serif; font-weight: 600; font-size: clamp(42px, 6.8vw, 112px); line-height: 0.98; letter-spacing: -0.02em; max-width: 1200px; text-shadow: {{ heroShadow }}">{{t.heroTitle}}</h1>
 <div style="display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between">
@@ -114,12 +132,11 @@ input,textarea,select,button{font-family:inherit}
 </div>
 </div>
 <div style="flex: 1 1 260px; display: flex; justify-content: center; align-items: center">
-<div style="width: 270px; aspect-ratio: 9 / 16; background: #111111; border-radius: 28px; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 30px 60px rgba(0,0,0,0.25)">
+<div style="position: relative; width: 270px; aspect-ratio: 9 / 16; background: #111111; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.25)">
+<video src="8f2f04eca3b3c0d6da5889e300d73463.mp4" poster="230d0e67db777603a1e64575544b7075.jpg" autoplay muted loop playsinline preload="metadata" aria-label="{{t.reelCaption}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<div style="position: absolute; inset: 0; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0) 22%, rgba(0,0,0,0) 72%, rgba(0,0,0,0.55))">
 <div style="display: flex; justify-content: space-between; color: #FFF1E0; font-size: 12px; font-weight: 600"><span>@omboo.studio</span><span>Reel</span></div>
-<div style="align-self: center; background: #FFF1E0; color: #111111; font-weight: 700; font-size: 17px; line-height: 1.25; padding: 12px 14px; border-radius: 14px; transform: rotate(-3deg); text-align: center">What if you never lost a sock again?</div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<div style="height: 4px; border-radius: 4px; background: #3A3333"><div style="width: 62%; height: 4px; border-radius: 4px; background: #D7262E"></div></div>
-<div style="color: #CDB9A6; font-size: 12px">{{t.reelCaption}}</div>
+<div style="color: #FFF1E0; font-size: 12px; font-weight: 600">{{t.reelCaption}}</div>
 </div>
 </div>
 </div>
@@ -129,7 +146,7 @@ input,textarea,select,button{font-family:inherit}
 <section aria-label="{{ t.wallTitle }}" style="padding: 96px 0 8px; display: flex; flex-direction: column; gap: 28px">
 <div class="omb-rv" style="max-width: 1320px; width: 100%; margin: 0 auto; padding: 0 16px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end">
 <h2 style="margin: 0; font-family: Unbounded, Inter, sans-serif; font-weight: 600; font-size: clamp(32px, 3.8vw, 55px); line-height: 0.98; letter-spacing: -0.02em">{{ t.wallTitle }}</h2>
-<p style="margin: 0; font-size: 16px; color: #6B5F57; max-width: 340px">{{ t.wallSub }}</p>
+<p style="margin: 0; font-size: 16px; color: #6B5F57; max-width: 340px">{{ t.wallSub }}<span class="omb-hover-only"> {{ t.wallHover }}</span></p>
 </div>
 <div class="omb-wall" style="overflow: hidden">
 <div class="omb-wall-track" style="display: flex; gap: 14px; width: max-content; padding: 10px 0">
@@ -243,21 +260,14 @@ input,textarea,select,button{font-family:inherit}
 <h2 style="margin: 0; font-family: Unbounded, Inter, sans-serif; font-weight: 600; font-size: clamp(32px, 3.8vw, 55px); line-height: 0.98; letter-spacing: -0.02em">{{t.baTitle}}</h2>
 <p style="margin: 0; font-size: 16px; color: #6B5F57; max-width: 340px">{{t.baSub}}</p>
 </div>
-<div style="position: relative; border-radius: 32px; overflow: hidden; height: 520px; background: #D7262E">
-<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #FFF1E0; text-align: center; padding: 24px">
-<svg width="140" height="140" viewBox="0 0 160 160" aria-hidden="true"><path d="M80 60 a6 6 0 0 1 12 0 a12 12 0 0 1 -24 0 a18 18 0 0 1 36 0 a24 24 0 0 1 -48 0 a30 30 0 0 1 60 0 a36 36 0 0 1 -72 0" fill="none" stroke="#FFF1E0" stroke-width="7" stroke-linecap="round"></path><path d="M80 96 C79 122 62 140 46 152 M80 96 C81 122 98 140 114 152" fill="none" stroke="#FFF1E0" stroke-width="7" stroke-linecap="round"></path></svg>
-<div style="font-size: 18px; font-weight: 600; max-width: 320px">{{t.baAfterPh}}</div>
-</div>
-<div style="position: absolute; top: 0; left: 0; bottom: 0; width: {{ baPct }}; overflow: hidden; background: #EAE2D7; border-right: 3px solid #FFFFFF">
-<div style="position: absolute; top: 0; left: 0; bottom: 0; width: min(1288px, calc(100vw - 32px)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #6B5F57; text-align: center">
-<div style="width: 140px; height: 140px; border-radius: 20px; border: 2px dashed #B8ABA0"></div>
-<div style="font-size: 18px; font-weight: 600">{{t.baBeforePh}}</div>
-</div>
-</div>
+<div class="omb-ba" onPointerDown="{{ baDown }}" onPointerMove="{{ baMove }}" style="position: relative; width: 100%; max-width: 560px; aspect-ratio: 4 / 5; margin: 0 auto; border-radius: 32px; overflow: hidden; background: #111111; cursor: ew-resize; touch-action: pan-y; user-select: none">
+<img src="img/antes-despues-tote-escena.jpg" alt="{{t.baAfterAlt}}" draggable="false" loading="lazy" width="960" height="1200" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<img src="img/antes-despues-tote-original.jpg" alt="{{t.baBeforeAlt}}" draggable="false" loading="lazy" width="960" height="1200" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 {{ baRest }} 0 0)">
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: {{ baPct }}; width: 3px; margin-left: -1.5px; background: #FFFFFF; pointer-events: none"><div style="position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 999px; background: #FFFFFF; color: #111111; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; box-shadow: 0 6px 16px rgba(0,0,0,0.25)">↔</div></div>
 <span style="position: absolute; top: 20px; left: 20px; background: #FFFFFF; color: #111111; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px">{{t.baBefore}}</span>
 <span style="position: absolute; top: 20px; right: 20px; background: #111111; color: #FFFFFF; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px">{{t.baAfter}}</span>
 </div>
-<label style="display: flex; align-items: center; gap: 14px; font-size: 14px; font-weight: 600">{{t.baDrag}}<input type="range" min="0" max="100" value="{{ ba }}" onChange="{{ onBa }}" aria-label="{{t.baDrag}}" style="flex: 1; accent-color: #D7262E; min-height: 44px"></label>
+<label style="display: flex; align-items: center; gap: 14px; width: 100%; max-width: 560px; margin: 0 auto; font-size: 14px; font-weight: 600">{{t.baDrag}}<input type="range" min="0" max="100" value="{{ ba }}" onChange="{{ onBa }}" aria-label="{{t.baDrag}}" style="flex: 1; accent-color: #D7262E; min-height: 44px"></label>
 </section>
 
 <section id="proceso" style="background: #111111; color: #F6F1EA">
@@ -403,36 +413,40 @@ input,textarea,select,button{font-family:inherit}
 <div style="display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-size: 18px; line-height: 1.5; max-width: 440px">{{t.ctSub}}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
-<a href="mailto:hello@omboo.studio" style="background: #FFFFFF; color: #111111; text-decoration: none; font-weight: 600; padding: 12px 18px; border-radius: 999px">hello@omboo.studio</a>
-<a href="https://instagram.com/omboo.studio" style="border: 1px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 12px 18px; border-radius: 999px">@omboo.studio</a>
+<a href="https://instagram.com/omboo.studio" style="background: #FFFFFF; color: #111111; text-decoration: none; font-weight: 600; padding: 12px 18px; border-radius: 999px">@omboo.studio</a>
 </div>
 </div>
 </div>
 <div style="flex: 1 1 440px; background: #FFFFFF; color: #111111; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
 <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
-<div style="padding: 56px 10px; text-align: center; display: flex; flex-direction: column; gap: 10px">
+<div id="ct-ok" role="status" tabindex="-1" style="padding: 56px 10px; text-align: center; display: flex; flex-direction: column; gap: 10px; outline: none">
 <div style="font-family: Unbounded, Inter, sans-serif; font-size: 29px; font-weight: 600; letter-spacing: -0.02em">{{t.sentTitle}}</div>
 <div style="font-size: 16px; color: #6B5F57">{{t.sentSub}}</div>
 </div>
 </sc-if>
 <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ send }}" style="display: flex; flex-direction: column; gap: 14px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">{{t.fName}}<input type="text" style="background: #F6F1EA; border: 1px solid #E2D9CE; border-radius: 12px; padding: 13px; font-size: 16px; min-height: 46px; box-sizing: border-box"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">{{t.fBrand}}<input type="text" style="background: #F6F1EA; border: 1px solid #E2D9CE; border-radius: 12px; padding: 13px; font-size: 16px; min-height: 46px; box-sizing: border-box"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">{{t.fName}}<input type="text" name="name" autocomplete="name" required maxlength="120" style="background: #F6F1EA; border: 1px solid #E2D9CE; border-radius: 12px; padding: 13px; font-size: 16px; min-height: 46px; box-sizing: border-box"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">{{t.fBrand}}<input type="text" name="brand" autocomplete="organization" maxlength="120" style="background: #F6F1EA; border: 1px solid #E2D9CE; border-radius: 12px; padding: 13px; font-size: 16px; min-height: 46px; box-sizing: border-box"></label>
 </div>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Email<input type="email" style="background: #F6F1EA; border: 1px solid #E2D9CE; border-radius: 12px; padding: 13px; font-size: 16px; min-height: 46px; box-sizing: border-box"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">{{t.fService}}<select style="background: #F6F1EA; border: 1px solid #E2D9CE; border-radius: 12px; padding: 13px; font-size: 16px; min-height: 46px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Email<input type="email" name="email" autocomplete="email" required maxlength="200" style="background: #F6F1EA; border: 1px solid #E2D9CE; border-radius: 12px; padding: 13px; font-size: 16px; min-height: 46px; box-sizing: border-box"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">{{t.fService}}<select name="service" style="background: #F6F1EA; border: 1px solid #E2D9CE; border-radius: 12px; padding: 13px; font-size: 16px; min-height: 46px">
 <sc-for list="{{ services }}" as="s" hint-placeholder-count="5"><option>{{ s.title }}</option></sc-for>
 <option>{{t.fOther}}</option>
 </select></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">{{t.fMsg}}<textarea rows="4" style="background: #F6F1EA; border: 1px solid #E2D9CE; border-radius: 12px; padding: 13px; font-size: 16px; resize: vertical"></textarea></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">{{t.fMsg}}<textarea name="message" rows="4" required maxlength="4000" style="background: #F6F1EA; border: 1px solid #E2D9CE; border-radius: 12px; padding: 13px; font-size: 16px; resize: vertical"></textarea></label>
+<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none">
 <p style="margin: 0; font-size: 13px; color: #6B5F57">{{t.privNote}} <a href="legal.html#privacidad" style="color: #B01E25">{{t.privLink}}</a>.</p>
-<button onClick="{{ send }}" style="border: 0; background: #111111; color: #FFFFFF; font-weight: 600; font-size: 16px; padding: 16px; min-height: 52px; border-radius: 999px; cursor: pointer">{{t.fSend}} →</button>
+<sc-if value="{{ sendErr }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 14px; font-weight: 600; color: #B01E25">{{t.fErr}} <a href="https://instagram.com/omboo.studio" style="color: #B01E25">@omboo.studio</a>.</p></sc-if>
+<button type="submit" disabled="{{ sending }}" style="border: 0; background: #111111; color: #FFFFFF; font-weight: 600; font-size: 16px; padding: 16px; min-height: 52px; border-radius: 999px; cursor: pointer">{{ sendLabel }}</button>
+</form>
 </sc-if>
 </div>
 </div>
 </section>
 
+<sc-if value="{{ showNewsletter }}" hint-placeholder-val="{{ false }}">
 <section style="max-width: 1320px; margin: 0 auto; padding: 16px 16px 0">
 <div style="background: #111111; color: #F6F1EA; border-radius: 32px; padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between">
 <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 10px">
@@ -449,21 +463,19 @@ input,textarea,select,button{font-family:inherit}
 </sc-if>
 </div>
 </section>
+</sc-if>
 
 <footer style="max-width: 1320px; margin: 0 auto; padding: 48px 16px 32px; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; font-size: 14px; color: #6B5F57">
-<span>{{t.footer}}</span>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 20px"><a href="juegos.html">{{t.navGame}}</a><a href="https://instagram.com/omboo.studio">Instagram</a><a href="mailto:hello@omboo.studio">Email</a><a href="legal.html#aviso">{{t.legalAviso}}</a><a href="legal.html#privacidad">{{t.legalPriv}}</a><a href="legal.html#cookies">{{t.legalCookies}}</a><button onClick="{{ openCookies }}" style="border: 0; background: transparent; padding: 0; font-size: 14px; color: #6B5F57; text-decoration: underline; cursor: pointer">{{t.cookieConfig}}</button></div>
+<span>{{ footerText }}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px"><a href="juegos.html">{{t.navGame}}</a><a href="https://instagram.com/omboo.studio">Instagram</a><a href="legal.html#aviso">{{t.legalAviso}}</a><a href="legal.html#privacidad">{{t.legalPriv}}</a><a href="legal.html#cookies">{{t.legalCookies}}</a><button onClick="{{ openCookies }}" style="border: 0; background: transparent; padding: 0; font-size: 14px; color: #6B5F57; text-decoration: underline; cursor: pointer">{{t.cookieConfig}}</button></div>
 </div>
 <svg viewBox="0 0 500 180" role="img" aria-label="OMBOO" style="width: 100%; height: auto"><g fill="none" stroke="#111111" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="45" cy="90" rx="36" ry="80"></ellipse><path d="M45 48 L45 132"></path><path d="M100 170 L100 12 L186 12 L186 170 M143 12 L143 118"></path><path d="M210 170 L210 12 L258 12 L258 72 L288 96 L288 170 Z"></path><ellipse cx="350" cy="90" rx="36" ry="80"></ellipse><path d="M350 48 L350 132"></path><ellipse cx="450" cy="90" rx="36" ry="80"></ellipse><path d="M450 48 L450 132"></path></g></svg>
 </footer>
 <sc-if value="{{ showCookies }}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-label="Cookies" style="position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 20; max-width: 560px; margin: 0 auto; background: #111111; color: #F6F1EA; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 20px 40px rgba(0,0,0,0.25)">
-<p style="margin: 0; font-size: 15px; line-height: 1.5">{{t.cookieText}} <a href="legal.html#cookies" style="color: #F5A3A6">{{t.legalCookies}}</a>.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<button onClick="{{ acceptCookies }}" style="flex: 1 1 140px; border: 0; background: #D7262E; color: #FFFFFF; font-weight: 600; font-size: 15px; padding: 13px; min-height: 46px; border-radius: 999px; cursor: pointer">{{t.cookieAccept}}</button>
-<button onClick="{{ rejectCookies }}" style="flex: 1 1 140px; border: 1px solid #4A4040; background: transparent; color: #F6F1EA; font-weight: 600; font-size: 15px; padding: 13px; min-height: 46px; border-radius: 999px; cursor: pointer">{{t.cookieReject}}</button>
-</div>
+<div role="region" aria-label="Cookies" class="omb-ck" style="position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 20; max-width: 560px; margin: 0 auto; background: #111111; color: #F6F1EA; border-radius: 20px; padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.25)">
+<p style="flex: 1 1 260px; margin: 0; font-size: 14px; line-height: 1.45">{{t.cookieText}} <a href="legal.html#cookies" style="color: #F5A3A6">{{t.legalCookies}}</a>.</p>
+<button onClick="{{ acceptCookies }}" style="flex: none; border: 0; background: #D7262E; color: #FFFFFF; font-weight: 600; font-size: 15px; padding: 11px 22px; min-height: 44px; border-radius: 999px; cursor: pointer">{{t.cookieOk}}</button>
 </div>
 </sc-if>
 </div>
@@ -474,15 +486,15 @@ input,textarea,select,button{font-family:inherit}
 var T = {
 ca: {
 featTag:'Concepte d’anunci · Personatge de marca', featTitle:'Anunci EsperaBé', featDesc:'Anunci de concepte per a una app inventada. Un personatge creat des de zero. Amb rastreig 360° i seguiment de càmera manté la mateixa cara, roba i gestos a cada pla, sense incongruències.',
-menu:'Menú', privNote:'En enviar acceptes que fem servir les teves dades per respondre’t, segons la', privLink:'Política de privacitat', nlNote:'Et pots donar de baixa quan vulguis. Més info a la', legalAviso:'Avís legal', legalPriv:'Privacitat', legalCookies:'Política de galetes', cookieConfig:'Configurar galetes', cookieText:'Fem servir emmagatzematge tècnic per recordar el teu idioma i la teva ratxa del joc, i galetes analítiques només si les acceptes. Més info a la', cookieAccept:'Acceptar', cookieReject:'Rebutjar',
-baTitle:'Abans i després', baSub:'Arrossega per veure com canvia una foto de producte normal.', baBefore:'Foto original', baAfter:'Amb OMBOO', baBeforePh:'La teva foto del producte', baAfterPh:'La mateixa foto, en un escenari creat per nosaltres', baDrag:'Comparar',
+menu:'Menú', privNote:'En enviar acceptes que fem servir les teves dades per respondre’t, segons la', privLink:'Política de privacitat', nlNote:'Et pots donar de baixa quan vulguis. Més info a la', legalAviso:'Avís legal', legalPriv:'Privacitat', legalCookies:'Política de galetes', cookieConfig:'Configurar galetes', cookieOk:'D’acord', cookieText:'Només guardem al teu navegador l’idioma i la ratxa del joc. No fem servir galetes d’analítica ni de publicitat. Més info a la', cookieAccept:'Acceptar', cookieReject:'Rebutjar',
+baTitle:'Abans i després', baSub:'Arrossega per veure com canvia una foto de producte normal quan la portem a un escenari.', baBefore:'Foto original', baAfter:'Amb OMBOO', baBeforePh:'La teva foto del producte', baBeforeAlt:'Bossa de tela OMBOO amb l’espiral vermella, fotografiada sobre fons negre', baAfterAlt:'La mateixa bossa penjada a l’espatlla d’una noia en un carrer del Gòtic', baAfterPh:'La mateixa foto, en un escenari creat per nosaltres', baDrag:'Comparar',
 brandsTitle:'Marques que confien en nosaltres', brandPh:'La teva marca aquí', testiTitle:'El que diuen els nostres clients', testiPh:'[Testimoni del primer client]', testiName:'[Nom · Marca]',
 nlTitle:'Idees d’anuncis a la teva safata d’entrada', nlSub:'Un cop al mes: tendències, trucs i anuncis que funcionen. Sense correu brossa.', nlLabel:'El teu correu', nlBtn:'Subscriure’m', nlOk:'Fet! T’escriurem aviat.',
 navGame:'Joocs', navServices:'Serveis', navProcess:'Procés', navWork:'Portfoli', navAbout:'Nosaltres', navCta:'Parlem',
-sixTag:'Concepte · Personatge i plans', sixTitle:'6 plans a partir d’1', sixDesc:'El noi, l’habitació i la webcam els hem creat des de zero. Després, d’aquest únic pla en traiem sis angles nous: mateixa habitació, mateixa llum, sense tornar a gravar.', sixPick:'Idioma de la veu', ketalTag:'Anunci conceptual · Marca fictícia · 17 s', ketalDesc:'Anunci vertical per a una marca de texans inventada. Metro de París, estètica dels 70 i una sola regla: tot en gris menys els texans. Plans, música i color fets des de zero, sense mostrar ni una cara.',  svcSoon:'La teva marca, aquí', svcConcept:'Concepte · Properament', svcScenes:'Una foto, quatre escenaris', svcPack:'2 anuncis al mes + xarxes', svcFollowers:'Publicant aquesta setmana', wallTitle:'El que surt de l’estudi', wallSub:'Anuncis, personatges i conceptes. Passa el ratolí per aturar la cinta.', wallSoon:'Concepte · Properament', w0:'Gelateria de barri', w1:'Cafè d’especialitat', w2:'Sabatilles', w3:'Cosmètica natural', w4:'Celler familiar', w5:'Estudi de ioga', viniqTag:'Anunci · App fictícia · 15 s', viniqDesc:'Anunci vertical per a una app de jocs sobre vi. Personatges i plans creats des de zero, idèntics de pla a pla, amb interfície animada, música original i veu. Vam fer dues versions per a dos mercats.', viniqPick:'Tria la versió', accAr:'Accent argentí', accEs:'Accent castellà', igBio:'Estudi creatiu · Barcelona', igDays:'dies', heroKicker:'Estudi creatiu · Barcelona', heroTitle:'Fem ombra.',
+sixTag:'Concepte · Personatge i plans', sixTitle:'6 plans a partir d’1', sixDesc:'El noi, l’habitació i la webcam els hem creat des de zero. Després, d’aquest únic pla en traiem sis angles nous: mateixa habitació, mateixa llum, sense tornar a gravar.', sixPick:'Idioma de la veu', ketalTag:'Anunci conceptual · Marca fictícia · 17 s', ketalDesc:'Anunci vertical per a una marca de texans inventada. Metro de París, estètica dels 70 i una sola regla: tot en gris menys els texans. Plans, música i color fets des de zero, sense mostrar ni una cara.',  svcSoon:'La teva marca, aquí', svcConcept:'Concepte · Properament', svcScenes:'Una foto, quatre escenaris', svcPack:'2 anuncis al mes + xarxes', svcFollowers:'Publicant aquesta setmana', wallTitle:'El que surt de l’estudi', wallSub:'Anuncis, personatges i conceptes.', wallHover:'Passa el ratolí per aturar la cinta.', wallSoon:'Concepte · Properament', w0:'Gelateria de barri', w1:'Cafè d’especialitat', w2:'Sabatilles', w3:'Cosmètica natural', w4:'Celler familiar', w5:'Estudi de ioga', viniqTag:'Anunci · App fictícia · 15 s', viniqDesc:'Anunci vertical per a una app de jocs sobre vi. Personatges i plans creats des de zero, idèntics de pla a pla, amb interfície animada, música original i veu. Vam fer dues versions per a dos mercats.', viniqPick:'Tria la versió', accAr:'Accent argentí', accEs:'Accent castellà', igBio:'Estudi creatiu · Barcelona', igDays:'dies', heroKicker:'Estudi creatiu · Barcelona', heroTitle:'Fem ombra.',
 heroSub:'Un estudi creatiu per a marques. Idees pròpies convertides en anuncis, personatges, fotos de producte i xarxes que la gent mira fins al final.',
 heroCta1:'Què necessites?', heroCta2:'Juga als nostres 4 Joocs',
-stat1:'dies com a màxim, de la idea a l’anunci', stat2:'rodatges, càmeres o actors', stat3:'pensat per al feed', reelCaption:'Reel d’exemple · Producte inventat',
+stat1:'dies com a màxim, de la idea a l’anunci', stat2:'rodatges, càmeres o actors', stat3:'pensat per al feed', reelCaption:'VINIQ · Anunci de concepte',
 servicesAria:'Serveis', svcTitle:'Tot el que la teva marca necessita per lluir a les xarxes.', svcSub:'Preus de llançament fins al 31 de gener. Cada projecte es pressuposta a mida.',
 gameCardTitle:'Joocs', gameCardSub:'4 jocs gratuïts, nous cada dia: paraula del dia, A fons, A ull i Críptic.', gameCardCta:'Jugar',
 procTitle:'De la idea a l’anunci publicat, en 4 dies com a màxim.',
@@ -493,20 +505,20 @@ about2T:'L’espiral', about2:'Una iteració matemàtica: la mateixa idea que fa
 about3T:'La doble O', about3:'Fa que el nom es llegeixi i es pronunciï igual en qualsevol idioma, com els nostres anuncis.',
 ctTitle:'Què creem junts?', ctSub:'Explica’ns què vens i a qui. Et responem en menys de 24 hores amb idees i un pressupost.',
 fName:'Nom', fBrand:'Marca', fService:'Què necessites?', fOther:'Una altra cosa', fMsg:'Explica’ns la teva idea', fSend:'Enviar',
-sentTitle:'Rebut!', sentSub:'T’escrivim en menys de 24 hores.',
+sentTitle:'Rebut!', sentSub:'T’escrivim en menys de 24 hores.', fSending:'Enviant…', fErr:'No s’ha pogut enviar. Torna-ho a provar o escriu-nos per Instagram a',
 footer:'© 2026 OMBOO · Fem ombra. · Barcelona'
 },
 es: {
 featTag:'Concepto de anuncio · Personaje de marca', featTitle:'Anuncio EsperaBé', featDesc:'Anuncio de concepto para una app inventada. Un personaje creado desde cero. Con rastreo 360° y seguimiento de cámara mantiene la misma cara, ropa y gestos en cada plano, sin incongruencias.',
-menu:'Menú', privNote:'Al enviar aceptas que usemos tus datos para responderte, según la', privLink:'Política de privacidad', nlNote:'Puedes darte de baja cuando quieras. Más info en la', legalAviso:'Aviso legal', legalPriv:'Privacidad', legalCookies:'Política de cookies', cookieConfig:'Configurar cookies', cookieText:'Usamos almacenamiento técnico para recordar tu idioma y tu racha del juego, y cookies analíticas solo si las aceptas. Más info en la', cookieAccept:'Aceptar', cookieReject:'Rechazar',
-baTitle:'Antes y después', baSub:'Arrastra para ver cómo cambia una foto de producto normal.', baBefore:'Foto original', baAfter:'Con OMBOO', baBeforePh:'Tu foto del producto', baAfterPh:'La misma foto, en un escenario creado por nosotros', baDrag:'Comparar',
+menu:'Menú', privNote:'Al enviar aceptas que usemos tus datos para responderte, según la', privLink:'Política de privacidad', nlNote:'Puedes darte de baja cuando quieras. Más info en la', legalAviso:'Aviso legal', legalPriv:'Privacidad', legalCookies:'Política de cookies', cookieConfig:'Configurar cookies', cookieOk:'Entendido', cookieText:'Solo guardamos en tu navegador el idioma y tu racha del juego. No usamos cookies de analítica ni de publicidad. Más info en la', cookieAccept:'Aceptar', cookieReject:'Rechazar',
+baTitle:'Antes y después', baSub:'Arrastra para ver cómo cambia una foto de producto normal cuando la llevamos a un escenario.', baBefore:'Foto original', baAfter:'Con OMBOO', baBeforePh:'Tu foto del producto', baBeforeAlt:'Bolsa de tela OMBOO con la espiral roja, fotografiada sobre fondo negro', baAfterAlt:'La misma bolsa colgada del hombro de una chica en una calle del Gótico', baAfterPh:'La misma foto, en un escenario creado por nosotros', baDrag:'Comparar',
 brandsTitle:'Marcas que confían en nosotros', brandPh:'Tu marca aquí', testiTitle:'Lo que dicen nuestros clientes', testiPh:'[Testimonio del primer cliente]', testiName:'[Nombre · Marca]',
 nlTitle:'Ideas de anuncios en tu bandeja de entrada', nlSub:'Una vez al mes: tendencias, trucos y anuncios que funcionan. Sin spam.', nlLabel:'Tu email', nlBtn:'Suscribirme', nlOk:'¡Listo! Te escribiremos pronto.',
 navGame:'Juegoos', navServices:'Servicios', navProcess:'Proceso', navWork:'Portfolio', navAbout:'Nosotros', navCta:'Hablemos',
-sixTag:'Concepto · Personaje y planos', sixTitle:'6 planos a partir de 1', sixDesc:'El chico, la habitación y la webcam los creamos desde cero. Después, de ese único plano sacamos seis ángulos nuevos: misma habitación, misma luz, sin volver a grabar.', sixPick:'Idioma de la voz', ketalTag:'Anuncio conceptual · Marca ficticia · 17 s', ketalDesc:'Anuncio vertical para una marca de vaqueros inventada. Metro de París, estética de los 70 y una sola regla: todo en gris menos los vaqueros. Planos, música y color hechos desde cero, sin mostrar ni una cara.',  svcSoon:'Tu marca, aquí', svcConcept:'Concepto · Próximamente', svcScenes:'Una foto, cuatro escenarios', svcPack:'2 anuncios al mes + redes', svcFollowers:'Publicando esta semana', wallTitle:'Lo que sale del estudio', wallSub:'Anuncios, personajes y conceptos. Pasa el ratón para parar la cinta.', wallSoon:'Concepto · Próximamente', w0:'Heladería de barrio', w1:'Café de especialidad', w2:'Zapatillas', w3:'Cosmética natural', w4:'Bodega familiar', w5:'Estudio de yoga', viniqTag:'Anuncio · App ficticia · 15 s', viniqDesc:'Anuncio vertical para una app de juegos sobre vino. Personajes y planos creados desde cero, mantenidos idénticos de plano a plano, con interfaz animada, música original y voz. Hicimos dos versiones para dos mercados.', viniqPick:'Elige la versión', accAr:'Acento argentino', accEs:'Acento castellano', igBio:'Estudio creativo · Barcelona', igDays:'días', heroKicker:'Estudio creativo · Barcelona', heroTitle:'Hacemos sombra.',
+sixTag:'Concepto · Personaje y planos', sixTitle:'6 planos a partir de 1', sixDesc:'El chico, la habitación y la webcam los creamos desde cero. Después, de ese único plano sacamos seis ángulos nuevos: misma habitación, misma luz, sin volver a grabar.', sixPick:'Idioma de la voz', ketalTag:'Anuncio conceptual · Marca ficticia · 17 s', ketalDesc:'Anuncio vertical para una marca de vaqueros inventada. Metro de París, estética de los 70 y una sola regla: todo en gris menos los vaqueros. Planos, música y color hechos desde cero, sin mostrar ni una cara.',  svcSoon:'Tu marca, aquí', svcConcept:'Concepto · Próximamente', svcScenes:'Una foto, cuatro escenarios', svcPack:'2 anuncios al mes + redes', svcFollowers:'Publicando esta semana', wallTitle:'Lo que sale del estudio', wallSub:'Anuncios, personajes y conceptos.', wallHover:'Pasa el ratón para parar la cinta.', wallSoon:'Concepto · Próximamente', w0:'Heladería de barrio', w1:'Café de especialidad', w2:'Zapatillas', w3:'Cosmética natural', w4:'Bodega familiar', w5:'Estudio de yoga', viniqTag:'Anuncio · App ficticia · 15 s', viniqDesc:'Anuncio vertical para una app de juegos sobre vino. Personajes y planos creados desde cero, mantenidos idénticos de plano a plano, con interfaz animada, música original y voz. Hicimos dos versiones para dos mercados.', viniqPick:'Elige la versión', accAr:'Acento argentino', accEs:'Acento castellano', igBio:'Estudio creativo · Barcelona', igDays:'días', heroKicker:'Estudio creativo · Barcelona', heroTitle:'Hacemos sombra.',
 heroSub:'Un estudio creativo para marcas. Ideas propias convertidas en anuncios, personajes, fotos de producto y redes que la gente mira hasta el final.',
 heroCta1:'¿Qué necesitas?', heroCta2:'Juega a nuestros 4 Juegoos',
-stat1:'días como máximo, de la idea al anuncio', stat2:'rodajes, cámaras o actores', stat3:'pensado para el feed', reelCaption:'Reel de ejemplo · Producto inventado',
+stat1:'días como máximo, de la idea al anuncio', stat2:'rodajes, cámaras o actores', stat3:'pensado para el feed', reelCaption:'VINIQ · Anuncio de concepto',
 servicesAria:'Servicios', svcTitle:'Todo lo que tu marca necesita para verse en redes.', svcSub:'Precios de lanzamiento hasta el 31 de enero. Cada proyecto se presupuesta a medida.',
 gameCardTitle:'Juegoos', gameCardSub:'4 juegos gratis, nuevos cada día: palabra del día, A fondo, Al ojo y Críptico.', gameCardCta:'Jugar',
 procTitle:'De la idea al anuncio publicado, en 4 días como máximo.',
@@ -517,20 +529,20 @@ about2T:'La espiral', about2:'Una iteración matemática: la misma idea que hace
 about3T:'La doble O', about3:'Hace que el nombre se lea y se pronuncie igual en cualquier idioma, como nuestros anuncios.',
 ctTitle:'¿Qué creamos juntos?', ctSub:'Cuéntanos qué vendes y a quién. Te respondemos en menos de 24 horas con ideas y un presupuesto.',
 fName:'Nombre', fBrand:'Marca', fService:'¿Qué necesitas?', fOther:'Otra cosa', fMsg:'Cuéntanos tu idea', fSend:'Enviar',
-sentTitle:'¡Recibido!', sentSub:'Te escribimos en menos de 24 horas.',
+sentTitle:'¡Recibido!', sentSub:'Te escribimos en menos de 24 horas.', fSending:'Enviando…', fErr:'No se pudo enviar. Vuelve a intentarlo o escríbenos por Instagram a',
 footer:'© 2026 OMBOO · Hacemos sombra. · Barcelona'
 },
 en: {
 featTag:'Ad concept · Brand character', featTitle:'EsperaBé ad', featDesc:'Concept ad for a made-up app. A character built from scratch. With 360° tracking and camera tracking, the same face, clothes and gestures hold in every shot, with no inconsistencies.',
-menu:'Menu', privNote:'By sending, you agree that we use your data to reply to you, as described in our', privLink:'Privacy policy', nlNote:'Unsubscribe anytime. More info in our', legalAviso:'Legal notice', legalPriv:'Privacy', legalCookies:'Cookie policy', cookieConfig:'Cookie settings', cookieText:'We use technical storage to remember your language and game streak, and analytics cookies only if you accept them. More info in our', cookieAccept:'Accept', cookieReject:'Reject',
-baTitle:'Before & after', baSub:'Drag to see how a plain product photo changes.', baBefore:'Original photo', baAfter:'With OMBOO', baBeforePh:'Your product photo', baAfterPh:'The same photo, in a setting we created', baDrag:'Compare',
+menu:'Menu', privNote:'By sending, you agree that we use your data to reply to you, as described in our', privLink:'Privacy policy', nlNote:'Unsubscribe anytime. More info in our', legalAviso:'Legal notice', legalPriv:'Privacy', legalCookies:'Cookie policy', cookieConfig:'Cookie settings', cookieOk:'Got it', cookieText:'We only store your language and game streak in your browser. No analytics or advertising cookies. More info in our', cookieAccept:'Accept', cookieReject:'Reject',
+baTitle:'Before & after', baSub:'Drag to see how a plain product photo changes once we put it in a scene.', baBefore:'Original photo', baAfter:'With OMBOO', baBeforePh:'Your product photo', baBeforeAlt:'OMBOO tote bag with the red spiral, shot on a black background', baAfterAlt:'The same tote on a woman’s shoulder in a Gothic Quarter street', baAfterPh:'The same photo, in a setting we created', baDrag:'Compare',
 brandsTitle:'Brands that trust us', brandPh:'Your brand here', testiTitle:'What our clients say', testiPh:'[First client testimonial]', testiName:'[Name · Brand]',
 nlTitle:'Ad ideas in your inbox', nlSub:'Once a month: trends, tricks and ads that work. No spam.', nlLabel:'Your email', nlBtn:'Subscribe', nlOk:'Done! We’ll be in touch soon.',
 navGame:'Games', navServices:'Services', navProcess:'Process', navWork:'Work', navAbout:'About', navCta:'Let’s talk',
-sixTag:'Concept · Character & shots', sixTitle:'6 shots from 1', sixDesc:'We created the guy, the room and the webcam from scratch. Then, from that single shot, we made six new angles: same room, same light, no reshoot.', sixPick:'Voice language', ketalTag:'Concept ad · Fictional brand · 17 s', ketalDesc:'Vertical ad for a made-up denim brand. Paris metro, a 70s look and one rule: everything grey except the jeans. Shots, music and colour built from scratch, without showing a single face.',  svcSoon:'Your brand, here', svcConcept:'Concept · Coming soon', svcScenes:'One photo, four settings', svcPack:'2 ads a month + social', svcFollowers:'Posting this week', wallTitle:'Out of the studio', wallSub:'Ads, characters and concepts. Hover to pause the reel.', wallSoon:'Concept · Coming soon', w0:'Neighbourhood ice cream', w1:'Specialty coffee', w2:'Sneakers', w3:'Natural skincare', w4:'Family winery', w5:'Yoga studio', viniqTag:'Ad · Fictional app · 15 s', viniqDesc:'Vertical ad for a wine trivia game app. Characters and shots built from scratch and kept identical from shot to shot, with animated UI, original music and voice-over. We made two versions for two markets.', viniqPick:'Pick a version', accAr:'Argentine accent', accEs:'Castilian accent', igBio:'Creative studio · Barcelona', igDays:'days', heroKicker:'Creative studio · Barcelona', heroTitle:'We cast a long shadow.',
+sixTag:'Concept · Character & shots', sixTitle:'6 shots from 1', sixDesc:'We created the guy, the room and the webcam from scratch. Then, from that single shot, we made six new angles: same room, same light, no reshoot.', sixPick:'Voice language', ketalTag:'Concept ad · Fictional brand · 17 s', ketalDesc:'Vertical ad for a made-up denim brand. Paris metro, a 70s look and one rule: everything grey except the jeans. Shots, music and colour built from scratch, without showing a single face.',  svcSoon:'Your brand, here', svcConcept:'Concept · Coming soon', svcScenes:'One photo, four settings', svcPack:'2 ads a month + social', svcFollowers:'Posting this week', wallTitle:'Out of the studio', wallSub:'Ads, characters and concepts.', wallHover:'Hover to pause the reel.', wallSoon:'Concept · Coming soon', w0:'Neighbourhood ice cream', w1:'Specialty coffee', w2:'Sneakers', w3:'Natural skincare', w4:'Family winery', w5:'Yoga studio', viniqTag:'Ad · Fictional app · 15 s', viniqDesc:'Vertical ad for a wine trivia game app. Characters and shots built from scratch and kept identical from shot to shot, with animated UI, original music and voice-over. We made two versions for two markets.', viniqPick:'Pick a version', accAr:'Argentine accent', accEs:'Castilian accent', igBio:'Creative studio · Barcelona', igDays:'days', heroKicker:'Creative studio · Barcelona', heroTitle:'We cast a long shadow.',
 heroSub:'A creative studio for brands. Original ideas turned into ads, characters, product photos and social content people watch till the end.',
 heroCta1:'What do you need?', heroCta2:'Play our 4 games',
-stat1:'days max, from idea to ad', stat2:'shoots, cameras or actors', stat3:'built for the feed', reelCaption:'Sample reel · Made-up product',
+stat1:'days max, from idea to ad', stat2:'shoots, cameras or actors', stat3:'built for the feed', reelCaption:'VINIQ · Concept ad',
 servicesAria:'Services', svcTitle:'Everything your brand needs to show up on social.', svcSub:'Launch prices until 31 January. Every project is quoted to fit.',
 gameCardTitle:'Games', gameCardSub:'4 free games, new every day: word of the day, Deep dive, By eye and Cryptic.', gameCardCta:'Play',
 procTitle:'From idea to published ad, in 4 days max.',
@@ -541,7 +553,7 @@ about2T:'The spiral', about2:'A mathematical iteration: the same idea that makes
 about3T:'The double O', about3:'It makes the name read and sound the same in any language, just like our ads.',
 ctTitle:'What shall we create together?', ctSub:'Tell us what you sell and who to. We reply within 24 hours with ideas and a quote.',
 fName:'Name', fBrand:'Brand', fService:'What do you need?', fOther:'Something else', fMsg:'Tell us your idea', fSend:'Send',
-sentTitle:'Got it!', sentSub:'We’ll write back within 24 hours.',
+sentTitle:'Got it!', sentSub:'We’ll write back within 24 hours.', fSending:'Sending…', fErr:'Couldn’t send it. Try again or message us on Instagram at',
 footer:'© 2026 OMBOO · We cast a long shadow. · Barcelona'
 }
 };
@@ -567,11 +579,45 @@ var SVC_COL = [['#111111','#F6F1EA','#111111','#4A4040'],['#FFFFFF','#111111','#
 function shadow(x, y) { var out = []; for (var i = 1; i <= 10; i++) { out.push((x * i / 10).toFixed(1) + 'px ' + (y * i / 10).toFixed(1) + 'px 0 #F5A3A6'); } return out.join(', '); }
 function loadLang() { try { return window.localStorage.getItem('omboo_lang') || 'es'; } catch (e) { return 'es'; } }
 
+// Formulario de contacto: Web3Forms (https://web3forms.com). La clave es pública: va en el código.
+var WEB3FORMS_KEY = '1e011224-fcb2-4d5e-b742-a32cf317e1fe';
+// La newsletter queda escondida hasta conectar un proveedor (cambiar a true cuando esté).
+var SHOW_NEWSLETTER = false;
+
 class Component extends DCLogic {
   constructor(props) { super(props); var ck = null; try { ck = window.localStorage.getItem('omboo_cookies'); } catch (e) {}
     this.state = { lang: loadLang(), faqOpen: -1, sent: false, ba: 50, nl: false, menu: false, cookies: ck, sx: 8, sy: 8, acc: 'ar', six: null }; }
+  componentDidMount() {
+    // Pausa los videos que no están en pantalla (ahorra datos y batería en móvil).
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function(entries){ entries.forEach(function(en){ var v = en.target; v.__vis = en.isIntersecting;
+      if (en.isIntersecting) { if (v.autoplay && v.paused && !v.__userPaused) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } }
+      else if (!v.paused) { v.__byIO = true; v.pause(); } }); }, { rootMargin: '200px 0px' });
+    var seen = new WeakSet();
+    var scan = function(){ document.querySelectorAll('#dc-root video').forEach(function(v){ if (seen.has(v)) return; seen.add(v); io.observe(v);
+      // Si la persona lo pausa con los controles, no lo volvemos a arrancar.
+      v.addEventListener('pause', function(){ if (v.__byIO) { v.__byIO = false; return; } v.__userPaused = true; });
+      v.addEventListener('play', function(){ v.__userPaused = false; if (v.__vis === false) { v.__byIO = true; v.pause(); } }); }); };
+    scan(); new MutationObserver(scan).observe(document.getElementById('dc-root'), { childList: true, subtree: true });
+  }
+  baFromPointer(e) { var r = e.currentTarget.getBoundingClientRect(); var v = Math.max(0, Math.min(100, Math.round((e.clientX - r.left) / r.width * 100))); if (v !== this.state.ba) this.setState({ ba: v }); }
+  sendForm(e) {
+    e.preventDefault(); var self = this, form = e.target, t = T[this.state.lang];
+    if (this.state.sending) return;
+    if (form.reportValidity && !form.reportValidity()) return;
+    var d = new FormData(form);
+    if (d.get('botcheck')) return;
+    var payload = { access_key: WEB3FORMS_KEY, subject: 'Web OMBOO · ' + (d.get('name') || '') + (d.get('brand') ? ' (' + d.get('brand') + ')' : ''), from_name: 'Web OMBOO',
+      name: d.get('name'), email: d.get('email'), marca: d.get('brand'), servicio: d.get('service'), message: d.get('message'), idioma: this.state.lang };
+    this.setState({ sending: true, sendErr: false });
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok || !j.success) throw new Error(j.message || r.status); }); })
+      .then(function(){ self.setState({ sending: false, sent: true }, function(){ var el = document.getElementById('ct-ok'); if (el) el.focus(); }); })
+      .catch(function(){ self.setState({ sending: false, sendErr: true }); });
+  }
   renderVals() {
     var s = this.state, L = s.lang, t = T[L], self = this;
+    if (document.documentElement.lang !== L) document.documentElement.lang = L;
     var mk = function(lng){ return function(){ try { window.localStorage.setItem('omboo_lang', lng); } catch (e) {} self.setState({ lang: lng }); }; };
     var mq = SERVICES[L].map(function(x){ return x[0]; });
     var svcs = SERVICES[L].map(function(x, i){ return { title: x[0], desc: x[1], old: PRICES[i][1] + ' €', price: ({es:'Desde ',ca:'Des de ',en:'From '}[L]) + PRICES[i][0] + ' €' + (PRICES[i][2] ? ({es:'/mes',ca:'/mes',en:'/mo'}[L]) : '') }; });
@@ -599,7 +645,9 @@ class Component extends DCLogic {
       ba: s.ba, baPct: s.ba + '%', onBa: function(e){ self.setState({ ba: +e.target.value }); },
       brandSlots: [t.brandPh, t.brandPh, t.brandPh, t.brandPh, t.brandPh, t.brandPh],
       testis: [{ bg: '#FFFFFF', fg: '#111111', dot: '#F5A3A6' }, { bg: '#F5A3A6', fg: '#111111', dot: '#D7262E' }, { bg: '#111111', fg: '#F6F1EA', dot: '#D7262E' }],
-      nlDone: s.nl, nlOpen: !s.nl, nlSend: function(){ self.setState({ nl: true }); },
+      nlDone: s.nl, nlOpen: !s.nl, nlSend: function(){ self.setState({ nl: true }); }, showNewsletter: SHOW_NEWSLETTER,
+      baRest: (100 - s.ba) + '%', baDown: function(e){ self.baFromPointer(e); }, baMove: function(e){ if (e.pointerType === 'mouse' && !e.buttons) return; if (e.pointerType !== 'mouse' && !e.isPrimary) return; self.baFromPointer(e); },
+      footerText: t.footer.replace('2026', String(new Date().getFullYear())),
       showSocial: this.props.showSocial ?? false,
       menuOpen: s.menu, toggleMenu: function(){ self.setState({ menu: !s.menu }); }, closeMenu: function(){ self.setState({ menu: false }); },
       burgerPath: s.menu ? 'M3 1 L15 13 M15 1 L3 13' : 'M1 2 H17 M1 7 H17 M1 12 H17',
@@ -607,7 +655,8 @@ class Component extends DCLogic {
       acceptCookies: function(){ try { window.localStorage.setItem('omboo_cookies', 'accepted'); } catch (e) {} self.setState({ cookies: 'accepted' }); },
       rejectCookies: function(){ try { window.localStorage.setItem('omboo_cookies', 'rejected'); } catch (e) {} self.setState({ cookies: 'rejected' }); },
       openCookies: function(){ self.setState({ cookies: null }); },
-      sent: s.sent, notSent: !s.sent, send: function(){ self.setState({ sent: true }); }
+      sent: s.sent, notSent: !s.sent, sending: s.sending, sendErr: s.sendErr, sendLabel: s.sending ? t.fSending : t.fSend + ' →',
+      send: function(e){ self.sendForm(e); }
     };
   }
 }

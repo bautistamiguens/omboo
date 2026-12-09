@@ -4,10 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OMBOO · Juegos</title>
-<meta name="description" content="OMBOO, estudio creativo en Barcelona. Anuncios, personajes y contenido para marcas.">
+<meta name="description" content="Los juegos diarios de OMBOO: un reto nuevo cada día, gratis y con racha. Sin registro.">
+<meta name="theme-color" content="#D7262E">
+<!-- Vista previa al compartir. Cuando omboo.studio esté activo, cambiar la URL base. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OMBOO">
+<meta property="og:title" content="OMBOO · Juegos diarios">
+<meta property="og:description" content="Los juegos diarios de OMBOO: un reto nuevo cada día, gratis y con racha. Sin registro.">
+<meta property="og:url" content="https://bautistamiguens.github.io/omboo/juegos.html">
+<meta property="og:image" content="https://bautistamiguens.github.io/omboo/img/og-omboo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OMBOO · Hacemos sombra.">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Unbounded:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 body{margin:0;background:#F6F1EA}
 a{color:inherit}a:hover{color:#D7262E}
@@ -33,6 +48,7 @@ button{font-family:inherit}
 </head>
 <body>
 <div id="dc-root"></div>
+<noscript><div style="max-width: 720px; margin: 0 auto; padding: 48px 16px; font-family: Inter, sans-serif; color: #111111"><h1 style="font-family: Unbounded, Inter, sans-serif">Juegos diarios de OMBOO</h1><p>Para jugar necesitas activar JavaScript.</p><p><a href="index.html">Volver al estudio</a> · <a href="https://instagram.com/omboo.studio">@omboo.studio</a></p></div></noscript>
 <template id="dc-tpl">
 
 <div style="font-family: Inter, sans-serif; color: #111111; background: #F6F1EA; min-height: 100vh">
@@ -308,10 +324,15 @@ button{font-family:inherit}
 <div style="flex: 2 1 420px; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end">
 <label style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">{{t.sugName}}<input type="text" value="{{ sugNameVal }}" onChange="{{ onSugName }}" style="background: #F6F1EA; border: 1px solid #E2D9CE; border-radius: 12px; padding: 13px; font-size: 16px; min-height: 46px; box-sizing: border-box"></label>
 <label style="flex: 2 1 240px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">{{t.sugIdea}}<input type="text" value="{{ sugIdeaVal }}" onChange="{{ onSugIdea }}" style="background: #F6F1EA; border: 1px solid #E2D9CE; border-radius: 12px; padding: 13px; font-size: 16px; min-height: 46px; box-sizing: border-box"></label>
-<a href="{{ sugHref }}" style="background: #D7262E; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15px; padding: 14px 20px; min-height: 46px; box-sizing: border-box; border-radius: 999px; display: flex; align-items: center">{{t.sugSend}} →</a>
+<sc-if value="{{ sugOpen }}" hint-placeholder-val="{{ true }}"><button onClick="{{ sugSendFn }}" disabled="{{ sugSending }}" style="border: 0; background: #D7262E; color: #FFFFFF; font-weight: 700; font-size: 15px; padding: 14px 20px; min-height: 46px; box-sizing: border-box; border-radius: 999px; cursor: pointer">{{ sugBtn }}</button></sc-if>
+<p role="status" style="flex: 1 1 100%; margin: 0; font-size: 14px; font-weight: 600; color: {{ sugMsgColor }}">{{ sugMsg }}</p>
 </div>
 </div>
 </section>
+<footer style="max-width: 1100px; margin: 0 auto; padding: 0 16px 40px; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; font-size: 14px; color: #6B5F57">
+<span>{{ footerText }}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px"><a href="index.html" style="color: inherit">{{t.backStudio}}</a><a href="https://instagram.com/omboo.studio" style="color: inherit">Instagram</a><a href="legal.html#aviso" style="color: inherit">{{t.legalAviso}}</a><a href="legal.html#privacidad" style="color: inherit">{{t.legalPriv}}</a><a href="legal.html#cookies" style="color: inherit">{{t.legalCookies}}</a></div>
+</footer>
 </div>
 </template>
 <script src="dc-lite.js"></script>
@@ -335,7 +356,7 @@ kbHint:'Escriu amb el teclat o toca les lletres.', boardAria:'Tauler. Escriu amb
 winPre:'En ', winPost:' segons!', winSub:'Ratxa: ', lostTitle:'La paraula era ', lostSub:'La teva ratxa torna a zero. Demà, una altra.',
 share:'Compartir resultat', copied:'Copiat!', nextWord:'Propera paraula en', demoNote:'Partida de pràctica: no compta per a la ratxa.',
 adTitle:'T’agraden els jocs? Fem anuncis igual d’addictius.', adSub:'Som OMBOO, un estudi creatiu a Barcelona.', adCta:'Coneix l’estudi', demo:'Veure demo (no compta per a la ratxa)',
-sugTitle:'Recomana’ns un joc nou!', sugSub:'Explica’ns a quin joc t’agradaria jugar cada dia i ho estudiarem.', sugName:'El teu nom (opcional)', sugIdea:'La teva idea de joc', sugSend:'Enviar idea', sugSubject:'Idea de joc per a OMBOO',
+sugTitle:'Recomana’ns un joc nou!', sugSub:'Explica’ns a quin joc t’agradaria jugar cada dia i ho estudiarem.', sugName:'El teu nom (opcional)', sugIdea:'La teva idea de joc', sugSend:'Enviar idea', sugSubject:'Idea de joc per a OMBOO', sugEmpty:'Escriu la teva idea primer.', sugOk:'Gràcies! L’hem rebuda.', sugErr:'No s’ha pogut enviar. Prova-ho més tard o escriu-nos per Instagram.', sugSending:'Enviant…', legalAviso:'Avís legal', legalPriv:'Privacitat', legalCookies:'Galetes', footer:'© 2026 OMBOO · Fem ombra. · Barcelona',
 weekdays:['Dl','Dt','Dc','Dj','Dv','Ds','Dg'] },
 es: { skyTop:'CIELO', doubleTxt:'¡Exacto! x2 · +200 pts', lavaCore:'NÚCLEO', guessRule:'Un solo intento por pregunta. Si la clavas exacta, puntos x2.', yourNumber:'Tu número:', closeTo:'Te acercaste un {p}', nailed:'¡Clavado! Puntos x2', nextQ:'Siguiente', seeTotal:'Ver total', guessEnd:'Tus puntos de hoy. Mañana, 6 preguntas nuevas.', guessDoneStatus:'Hoy hiciste {p} puntos.', games:'Juegoos', newTag:'Nuevo', esNote:'Los juegos nuevos están por ahora en castellano.', deepTag:'A FONDO', deepTitle:'A fondo', deepNew:'5 preguntas, 25 segundos cada una. Cuanto más rara tu respuesta, más se hunde la espiral en la lava.', deepDoneStatus:'Hoy la espiral se hundió {m} m en la lava. Mañana, otro chapuzón.', deepRule:'responde algo poco común', deepTiers:['Chapuzón','Hasta el cuello','Bien hundida','Al núcleo'], deepMiss:'Sin puntos', deepNo:'No está en nuestra lista. Prueba otra.', deepEnd:'Hasta ahí se hundió hoy. Vuelve mañana para llevarla más al fondo.', guessTag:'AL OJO', guessTitle:'Al ojo', guessNew:'6 preguntas con número. Cuanto más te acerques, más sube la espiral.', guessWon:'¡Clavado! Hoy lo has acertado.', guessLost:'Hoy no ha salido. Mira la respuesta.', triesLeft:'intentos', yourGuess:'Tu número', guessNum:'Escribe un número', theAnswer:'La respuesta:', higher:'más', lower:'menos', hot0:'¡exacto!', hot1:'muy cerca', hot2:'cerca', hot3:'lejos', cryNew:'Una pista con trampa. Escribe la palabra.', cryWon:'¡Resuelto! Bien leído.', cryLost:'Hoy se resistió. Mira la solución.', cryNo:'No es esa. Vuelve a leer la pista.', cryHintBtn:'Pedir pista', cryGiveUp:'Ver la solución', cryH1:'Empieza por ', cryH2:'Cómo funciona: ', answer:'Tu respuesta', send:'Enviar',  backStudio:'Estudio', hubTitle:'Juegos diarios', hubSub:'Un ratito por día. Vuelve mañana para no perder la racha.',
 dailyTag:'PALABRA DEL DÍA', dailyTitle:'Palabra del día', dailyTitleUp:'PALABRA DEL DÍA', crypticTag:'CRÍPTICO', crypticTitle:'Críptico', soon:'Pronto',
@@ -347,7 +368,7 @@ kbHint:'Escribe con el teclado o toca las letras.', boardAria:'Tablero. Escribe 
 winPre:'¡En ', winPost:' segundos!', winSub:'Racha: ', lostTitle:'La palabra era ', lostSub:'Tu racha vuelve a cero. Mañana, otra.',
 share:'Compartir resultado', copied:'¡Copiado!', nextWord:'Próxima palabra en', demoNote:'Partida de práctica: no cuenta para la racha.',
 adTitle:'¿Te gustan los juegos? Hacemos anuncios igual de adictivos.', adSub:'Somos OMBOO, un estudio creativo en Barcelona.', adCta:'Conoce el estudio', demo:'Ver demo (no cuenta para la racha)',
-sugTitle:'¡Recomiéndanos un juego nuevo!', sugSub:'Cuéntanos a qué juego te gustaría jugar cada día y lo estudiamos.', sugName:'Tu nombre (opcional)', sugIdea:'Tu idea de juego', sugSend:'Enviar idea', sugSubject:'Idea de juego para OMBOO',
+sugTitle:'¡Recomiéndanos un juego nuevo!', sugSub:'Cuéntanos a qué juego te gustaría jugar cada día y lo estudiamos.', sugName:'Tu nombre (opcional)', sugIdea:'Tu idea de juego', sugSend:'Enviar idea', sugSubject:'Idea de juego para OMBOO', sugEmpty:'Escribe tu idea primero.', sugOk:'¡Gracias! La recibimos.', sugErr:'No se pudo enviar. Prueba más tarde o escríbenos por Instagram.', sugSending:'Enviando…', legalAviso:'Aviso legal', legalPriv:'Privacidad', legalCookies:'Cookies', footer:'© 2026 OMBOO · Hacemos sombra. · Barcelona',
 weekdays:['L','M','M','J','V','S','D'] },
 en: { skyTop:'SKY', doubleTxt:'Exact! x2 · +200 pts', lavaCore:'CORE', guessRule:'One shot per question. Hit it exactly for x2 points.', yourNumber:'Your number:', closeTo:'You got {p} close', nailed:'Nailed it! Points x2', nextQ:'Next', seeTotal:'See total', guessEnd:'Your points today. 6 new questions tomorrow.', guessDoneStatus:'You scored {p} points today.', games:'Games', newTag:'New', esNote:'For now, the new games are in Spanish.', deepTag:'DEEP DIVE', deepTitle:'Deep dive', deepNew:'5 prompts, 25 seconds each. The rarer your answer, the deeper the spiral sinks into the lava.', deepDoneStatus:'The spiral sank {m} m into the lava today. Another dip tomorrow.', deepRule:'answer something uncommon', deepTiers:['Dip','Up to the neck','Well sunk','To the core'], deepMiss:'No points', deepNo:'Not on our list. Try another.', deepEnd:'That is as far as it sank today. Come back tomorrow to sink it deeper.', guessTag:'BY EYE', guessTitle:'By eye', guessNew:'6 number questions. The closer you get, the higher the spiral climbs.', guessWon:'Nailed it! You got it today.', guessLost:'Not today. See the answer.', triesLeft:'tries', yourGuess:'Your number', guessNum:'Type a number', theAnswer:'The answer:', higher:'higher', lower:'lower', hot0:'exact!', hot1:'very close', hot2:'close', hot3:'far', cryNew:'A clue with a trick. Type the word.', cryWon:'Solved! Well read.', cryLost:'It held out today. See the answer.', cryNo:'Not that one. Read the clue again.', cryHintBtn:'Get a hint', cryGiveUp:'Show the answer', cryH1:'Starts with ', cryH2:'How it works: ', answer:'Your answer', send:'Send',  backStudio:'Studio', hubTitle:'Daily games', hubSub:'A few minutes a day. Come back tomorrow to keep your streak.',
 dailyTag:'WORD OF THE DAY', dailyTitle:'Word of the day', dailyTitleUp:'WORD OF THE DAY', crypticTag:'CRYPTIC', crypticTitle:'Cryptic', soon:'Soon',
@@ -359,7 +380,7 @@ kbHint:'Type on your keyboard or tap the letters.', boardAria:'Board. Type on yo
 winPre:'In ', winPost:' seconds!', winSub:'Streak: ', lostTitle:'The word was ', lostSub:'Your streak resets. New word tomorrow.',
 share:'Share result', copied:'Copied!', nextWord:'Next word in', demoNote:'Practice game: doesn’t count for your streak.',
 adTitle:'Like games? We make ads just as addictive.', adSub:'We’re OMBOO, a creative studio in Barcelona.', adCta:'Meet the studio', demo:'Watch demo (doesn’t count)',
-sugTitle:'Suggest a new game!', sugSub:'Tell us what game you’d like to play every day and we’ll look into it.', sugName:'Your name (optional)', sugIdea:'Your game idea', sugSend:'Send idea', sugSubject:'Game idea for OMBOO',
+sugTitle:'Suggest a new game!', sugSub:'Tell us what game you’d like to play every day and we’ll look into it.', sugName:'Your name (optional)', sugIdea:'Your game idea', sugSend:'Send idea', sugSubject:'Game idea for OMBOO', sugEmpty:'Write your idea first.', sugOk:'Thanks! We got it.', sugErr:'Couldn’t send it. Try later or message us on Instagram.', sugSending:'Sending…', legalAviso:'Legal notice', legalPriv:'Privacy', legalCookies:'Cookies', footer:'© 2026 OMBOO · We cast a long shadow. · Barcelona',
 weekdays:['M','T','W','T','F','S','S'] }
 };
 var KEY = 'omboo_daily_v1';
@@ -464,6 +485,9 @@ var CRYPTIC = [
 ];
 function crypticQ(today){ return CRYPTIC[dayIdx(today) % CRYPTIC.length]; }
 
+// Misma clave de Web3Forms que el formulario de index.html.
+var WEB3FORMS_KEY = '1e011224-fcb2-4d5e-b742-a32cf317e1fe';
+
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -542,8 +566,20 @@ class Component extends DCLogic {
       self.timers.push(setTimeout(function(){ self.press('ENTER'); }, d)); d += 700;
     });
   }
+  sendSuggestion() {
+    var self = this, s = this.state, t = T[s.lang];
+    if (s.sugState === 'sending') return;
+    if (!(s.sugIdea || '').trim()) { this.setState({ sugState: 'empty' }); return; }
+    this.setState({ sugState: 'sending' });
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: t.sugSubject, from_name: 'Juegos OMBOO', name: s.sugName || '—', message: s.sugIdea, idioma: s.lang }) })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok || !j.success) throw new Error(j.message || r.status); }); })
+      .then(function(){ self.setState({ sugState: 'ok', sugIdea: '', sugName: '' }); })
+      .catch(function(){ self.setState({ sugState: 'err' }); });
+  }
   renderVals() {
     var s = this.state, L = s.lang, t = T[L], self = this, g = s.game, st = s.stats;
+    if (document.documentElement.lang !== L) document.documentElement.lang = L;
     var today = dstr(new Date(s.now)), ans = answerFor(g.date, g.lang);
     var liveStreak = (st.lastWin === today || st.lastWin === addDays(today, -1)) ? st.streak : 0;
     var keyState = {}, rows = [];
@@ -656,7 +692,10 @@ class Component extends DCLogic {
       demo: function(){ self.demo(); self.focusBox(); },
       sugNameVal: s.sugName, sugIdeaVal: s.sugIdea,
       onSugName: function(e){ self.setState({ sugName: e.target.value }); }, onSugIdea: function(e){ self.setState({ sugIdea: e.target.value }); },
-      sugHref: 'mailto:hello@omboo.studio?subject=' + encodeURIComponent(t.sugSubject) + '&body=' + encodeURIComponent((s.sugIdea || '') + (s.sugName ? '\n\n— ' + s.sugName : ''))
+      sugOpen: s.sugState !== 'ok', sugSending: s.sugState === 'sending', sugBtn: s.sugState === 'sending' ? t.sugSending : t.sugSend + ' →',
+      sugMsg: ({ ok: t.sugOk, err: t.sugErr, empty: t.sugEmpty })[s.sugState] || '', sugMsgColor: s.sugState === 'ok' ? '#111111' : '#B01E25',
+      sugSendFn: function(){ self.sendSuggestion(); },
+      footerText: t.footer.replace('2026', String(new Date().getFullYear()))
     });
   }
 }
