@@ -106,6 +106,8 @@
       if (low === 'muted') { if (val) dom.setAttribute('muted', ''); else dom.removeAttribute('muted'); }
       return;
     }
+    // aria-pressed / aria-expanded necesitan "true" o "false" escrito, no un atributo vacío.
+    if (low.indexOf('aria-') === 0 && typeof val === 'boolean') { dom.setAttribute(name, String(val)); return; }
     if (val === false || val == null) { dom.removeAttribute(name); return; }
     if (val === true) { dom.setAttribute(name, ''); return; }
     if (typeof val === 'function' || typeof val === 'object') return;
