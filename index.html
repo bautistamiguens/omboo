@@ -79,6 +79,7 @@ input,textarea,select,button{font-family:inherit}
 @media (max-width: 900px){.omb-svc{grid-template-columns:1fr 1fr !important}.omb-svc-card{grid-column:auto !important}}
 @media (max-width: 600px){.omb-svc{grid-template-columns:1fr !important}}
 @media (max-width: 900px){.omb-links,.omb-cta{display:none !important}.omb-burger{display:flex !important}.omb-nav{flex-wrap:nowrap !important;justify-content:space-between !important}}
+@media (max-width:700px){.omb-hcta{flex:1 1 0;min-width:0;text-align:center;justify-content:center;padding:15px 10px !important;font-size:15px !important;white-space:nowrap}.omb-hcta-row{flex-wrap:nowrap !important;width:100%}.omb-peek-espera{top:auto !important;bottom:-44px;right:-30px !important;rotate:-20deg !important;width:110px !important}.omb-peek-about{bottom:auto !important;top:28px;left:auto !important;right:-52px;width:120px !important;rotate:-24deg !important}}
 </style>
 
 </head>
@@ -131,9 +132,9 @@ input,textarea,select,button{font-family:inherit}
 <h1 style="margin: 0; font-family: Unbounded, Inter, sans-serif; font-weight: 600; font-size: clamp(42px, 5.95vw, 98px); line-height: 0.98; letter-spacing: -0.02em; max-width: 1200px; text-shadow: {{ heroShadow }}">{{t.heroTitle}}</h1>
 <div style="display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between">
 <p style="margin: 0; font-size: 20px; line-height: 1.45; max-width: 520px; color: #3A322D">{{t.heroSub}}</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
-<a href="#contacto" style="background: #D7262E; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 16px; padding: 16px 24px; border-radius: 999px">{{t.heroCta1}} →</a>
-<a href="#portfolio" style="background: #FFFFFF; border: 1px solid #E2D9CE; color: #111111; text-decoration: none; font-weight: 600; font-size: 16px; padding: 16px 24px; border-radius: 999px">{{t.heroCta2}}</a>
+<div class="omb-hcta-row" style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="#contacto" class="omb-hcta" style="background: #D7262E; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 16px; padding: 16px 24px; border-radius: 999px">{{t.heroCta1}} →</a>
+<a href="#portfolio" class="omb-hcta" style="background: #FFFFFF; border: 1px solid #E2D9CE; color: #111111; text-decoration: none; font-weight: 600; font-size: 16px; padding: 16px 24px; border-radius: 999px">{{t.heroCta2}}</a>
 </div>
 </div>
 </section>
@@ -171,7 +172,7 @@ input,textarea,select,button{font-family:inherit}
 </div>
 </div>
 <div style="max-width: 1320px; width: 100%; margin: 0 auto; padding: 0 16px; box-sizing: border-box">
-<button onClick="{{ toggleWall }}" aria-pressed="{{ wallPaused }}" style="border: 1px solid #E2D9CE; background: #FFFFFF; color: #111111; font-weight: 600; font-size: 14px; padding: 10px 16px; min-height: 44px; border-radius: 999px; cursor: pointer">{{ wallBtn }}</button>
+<button onClick="{{ toggleWall }}" aria-pressed="{{ wallPaused }}" style="border: 1px solid #E2D9CE; background: #FFFFFF; color: #111111; font-weight: 600; font-size: 14px; padding: 10px 16px; min-height: 44px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px"><sc-if value="{{ wallPaused }}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 1 L11 6 L2 11 Z" fill="#111111"></path></svg></sc-if><sc-if value="{{ wallRunning }}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="1.5" y="1" width="3" height="10" rx="1" fill="#111111"></rect><rect x="7.5" y="1" width="3" height="10" rx="1" fill="#111111"></rect></svg></sc-if>{{ wallBtn }}</button>
 </div>
 </section>
 
@@ -279,7 +280,7 @@ input,textarea,select,button{font-family:inherit}
 <div class="omb-ba" onPointerDown="{{ baDown }}" onPointerMove="{{ baMove }}" style="position: relative; width: 100%; max-width: 560px; aspect-ratio: 4 / 5; margin: 0 auto; border-radius: 32px; overflow: hidden; background: #111111; cursor: ew-resize; touch-action: pan-y; user-select: none">
 <img src="img/antes-despues-tote-escena.jpg" alt="{{t.baAfterAlt}}" draggable="false" loading="lazy" width="960" height="1200" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
 <img src="img/antes-despues-tote-original.jpg" alt="{{t.baBeforeAlt}}" draggable="false" loading="lazy" width="960" height="1200" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 {{ baRest }} 0 0)">
-<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: {{ baPct }}; width: 3px; margin-left: -1.5px; background: #FFFFFF; pointer-events: none"><div style="position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 999px; background: #FFFFFF; color: #111111; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; box-shadow: 0 6px 16px rgba(0,0,0,0.25)">↔</div></div>
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: {{ baPct }}; width: 3px; margin-left: -1.5px; background: #FFFFFF; pointer-events: none"><div style="position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 999px; background: #FFFFFF; color: #111111; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; box-shadow: 0 6px 16px rgba(0,0,0,0.25)"><svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path d="M6 1 L1 6 L6 11 M1 6 H21 M16 1 L21 6 L16 11" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div></div>
 <span style="position: absolute; top: 20px; left: 20px; background: #FFFFFF; color: #111111; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px">{{t.baBefore}}</span>
 <span style="position: absolute; top: 20px; right: 20px; background: #111111; color: #FFFFFF; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px">{{t.baAfter}}</span>
 </div>
@@ -293,7 +294,7 @@ input,textarea,select,button{font-family:inherit}
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px">
 <figure class="omb-peek-host" style="position: relative; grid-column: 1 / -1; margin: 0; background: #111111; color: #F6F1EA; border-radius: 24px; overflow: hidden; display: flex; flex-wrap: wrap">
-<svg class="omb-peek" viewBox="0 0 160 160" aria-hidden="true" focusable="false" style="width: 130px; right: -34px; top: -40px; rotate: 200deg"><path d="M80 60 a6 6 0 0 1 12 0 a12 12 0 0 1 -24 0 a18 18 0 0 1 36 0 a24 24 0 0 1 -48 0 a30 30 0 0 1 60 0 a36 36 0 0 1 -72 0" fill="none" stroke="#FFF1E0" stroke-width="9" stroke-linecap="round"></path><path d="M80 96 C79 122 62 140 46 152 M80 96 C81 122 98 140 114 152" fill="none" stroke="#FFF1E0" stroke-width="9" stroke-linecap="round"></path></svg>
+<svg class="omb-peek omb-peek-espera" viewBox="0 0 160 160" aria-hidden="true" focusable="false" style="width: 130px; right: -34px; top: -40px; rotate: 200deg"><path d="M80 60 a6 6 0 0 1 12 0 a12 12 0 0 1 -24 0 a18 18 0 0 1 36 0 a24 24 0 0 1 -48 0 a30 30 0 0 1 60 0 a36 36 0 0 1 -72 0" fill="none" stroke="#FFF1E0" stroke-width="9" stroke-linecap="round"></path><path d="M80 96 C79 122 62 140 46 152 M80 96 C81 122 98 140 114 152" fill="none" stroke="#FFF1E0" stroke-width="9" stroke-linecap="round"></path></svg>
 <div style="flex: 1 1 600px; min-width: 0; display: flex; align-items: center; padding: 24px; box-sizing: border-box; background: #0A0A0A">
 <video src="85ac01003621124cc6d0d62cf4c9882c.mp4" poster="464908233b2272a935fc222d09743cd9.jpg" controls muted loop playsinline preload="none" aria-label="{{t.featTitle}}" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; display: block; background: #000000"></video>
 </div>
@@ -385,7 +386,7 @@ input,textarea,select,button{font-family:inherit}
 </sc-if>
 
 <section id="nosotros" class="omb-peek-host" style="position: relative; border-top: 1px solid #E2D9CE">
-<svg class="omb-peek" viewBox="0 0 160 160" aria-hidden="true" focusable="false" style="width: 160px; left: -64px; bottom: 30px; rotate: 24deg"><path d="M80 60 a6 6 0 0 1 12 0 a12 12 0 0 1 -24 0 a18 18 0 0 1 36 0 a24 24 0 0 1 -48 0 a30 30 0 0 1 60 0 a36 36 0 0 1 -72 0" fill="none" stroke="#D7262E" stroke-width="9" stroke-linecap="round"></path><path d="M80 96 C79 122 62 140 46 152 M80 96 C81 122 98 140 114 152" fill="none" stroke="#D7262E" stroke-width="9" stroke-linecap="round"></path></svg>
+<svg class="omb-peek omb-peek-about" viewBox="0 0 160 160" aria-hidden="true" focusable="false" style="width: 160px; left: -64px; bottom: 30px; rotate: 24deg"><path d="M80 60 a6 6 0 0 1 12 0 a12 12 0 0 1 -24 0 a18 18 0 0 1 36 0 a24 24 0 0 1 -48 0 a30 30 0 0 1 60 0 a36 36 0 0 1 -72 0" fill="none" stroke="#D7262E" stroke-width="9" stroke-linecap="round"></path><path d="M80 96 C79 122 62 140 46 152 M80 96 C81 122 98 140 114 152" fill="none" stroke="#D7262E" stroke-width="9" stroke-linecap="round"></path></svg>
 <div style="max-width: 1320px; margin: 0 auto; padding: 112px 16px; display: flex; flex-wrap: wrap; gap: 40px 64px">
 <div style="flex: 1 1 220px; font-size: 14px; font-weight: 500; display: flex; align-items: flex-start; gap: 8px"><span style="width: 8px; height: 8px; margin-top: 6px; border-radius: 999px; background: #D7262E"></span>{{t.aboutKicker}}</div>
 <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
@@ -682,7 +683,7 @@ class Component extends DCLogic {
         return { src: w[0], poster: w[1], dup: i >= WALL.length ? 'true' : 'false', active: s.wallActive === i, enter: hover,
           leave: function(e){ if (e.pointerType === 'mouse' && self.state.wallActive === i) self.setState({ wallActive: -1 }); },
           tap: function(e){ if (e.pointerType !== 'mouse') self.setState({ wallActive: self.state.wallActive === i ? -1 : i }); } }; }),
-      wallPaused: !!s.wallPaused, wallState: s.wallPaused ? 'paused' : 'running', wallBtn: s.wallPaused ? '▶ ' + t.wallPlay : '❚❚ ' + t.wallPause,
+      wallPaused: !!s.wallPaused, wallState: s.wallPaused ? 'paused' : 'running', wallRunning: !s.wallPaused, wallBtn: s.wallPaused ? t.wallPlay : t.wallPause,
       toggleWall: function(){ self.setState({ wallPaused: !self.state.wallPaused }); },
       showSocial: this.props.showSocial ?? false,
       menuOpen: s.menu, toggleMenu: function(){ self.setState({ menu: !s.menu }); }, closeMenu: function(){ self.setState({ menu: false }); },
