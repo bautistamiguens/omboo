@@ -44,6 +44,7 @@ button{font-family:inherit}
 .omb-bob{animation:omb-bob 2.6s ease-in-out infinite}
 .omb-glow{animation:omb-glow 3.2s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){.omb-lava-world{transition:none}.omb-bob,.omb-glow,.omb-bub,.omb-wv{animation:none !important}}
+@media (max-width: 640px){.omb-games{grid-template-columns:1fr !important}}
 </style>
 
 </head>
@@ -81,7 +82,7 @@ button{font-family:inherit}
 <p style="margin: 0; font-size: 19px; color: #3A322D; max-width: 560px">{{t.hubSub}}</p>
 <sc-if value="{{ showEsNote }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; color: #6B5F57">{{t.esNote}}</p></sc-if>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px">
+<div class="omb-games" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
 <div style="background: #D7262E; color: #FFFFFF; border-radius: 28px; padding: 28px; min-height: 380px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 24px">
 <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 700"><span>{{t.dailyTag}}</span><span>{{ todayLabel }}</span></div>
 <div style="display: flex; gap: 6px">
