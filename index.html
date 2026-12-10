@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 body{margin:0;background:#F6F1EA}
+section[id]{scroll-margin-top:88px}
 a{color:inherit}a:hover{color:#D7262E}
 input,textarea,select,button{font-family:inherit}
 @keyframes omb-wall{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -608,7 +609,7 @@ var REELS = {ca:[['Llar','Producte'],['Moda','Personatge'],['Cosmètica','Foto']
 var REEL_COL = [['#111111','#F6F1EA'],['#F5A3A6','#111111'],['#EAE2D7','#111111'],['#D7262E','#FFFFFF']];
 var SVC_COL = [['#111111','#F6F1EA','#111111','#4A4040'],['#FFFFFF','#111111','#E2D9CE','#E2D9CE'],['#FFFFFF','#111111','#E2D9CE','#E2D9CE'],['#F5A3A6','#111111','#F5A3A6','#111111'],['#FFFFFF','#111111','#E2D9CE','#E2D9CE']];
 function shadow(x, y) { var out = []; for (var i = 1; i <= 10; i++) { out.push((x * i / 10).toFixed(1) + 'px ' + (y * i / 10).toFixed(1) + 'px 0 #F5A3A6'); } return out.join(', '); }
-function loadLang() { try { return window.localStorage.getItem('omboo_lang') || 'es'; } catch (e) { return 'es'; } }
+function loadLang() { try { var q = (window.location.search.match(/[?&]lang=(es|ca|en)\b/) || [])[1]; if (q) { try { window.localStorage.setItem('omboo_lang', q); } catch (e) {} return q; } } catch (e) {} try { return window.localStorage.getItem('omboo_lang') || 'es'; } catch (e) { return 'es'; } }
 
 // Formulario de contacto: Web3Forms (https://web3forms.com). La clave es pública: va en el código.
 var WEB3FORMS_KEY = '1e011224-fcb2-4d5e-b742-a32cf317e1fe';
