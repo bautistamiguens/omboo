@@ -27,6 +27,9 @@
 <style>
 body{margin:0;background:#F6F1EA}
 html{scroll-behavior:smooth}
+.omb-peek{position:absolute;pointer-events:none;z-index:0;height:auto}
+.omb-peek-host>*:not(.omb-peek){position:relative;z-index:1}
+@media (max-width:700px){.omb-peek-sm-hide{display:none}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 section[id]{scroll-margin-top:88px}
 .omb-hero-box{display:flex;align-items:center;gap:24px 40px;padding:28px 32px}
@@ -84,7 +87,7 @@ input,textarea,select,button{font-family:inherit}
 <noscript><div style="max-width: 720px; margin: 0 auto; padding: 48px 16px; font-family: Inter, sans-serif; color: #111111"><h1 style="font-family: Unbounded, Inter, sans-serif">OMBOO · Hacemos sombra.</h1><p>Somos un estudio creativo en Barcelona. Hacemos anuncios, personajes, fotos de producto y contenido para redes, desde cero y en 4 días como máximo.</p><p>Escríbenos por Instagram: <a href="https://instagram.com/omboo.studio">@omboo.studio</a>.</p><p><a href="juegos.html">Juegos diarios</a> · <a href="legal.html">Aviso legal, privacidad y cookies</a></p><p>Activa JavaScript para ver la web completa.</p></div></noscript>
 <template id="dc-tpl">
 
-<div style="font-family: Inter, sans-serif; color: #111111; background: #F6F1EA; min-height: 100vh">
+<div style="font-family: Inter, sans-serif; color: #111111; background: #F6F1EA; min-height: 100vh; overflow-x: clip">
 
 <header style="position: sticky; top: 0; z-index: 5; padding: 12px 16px">
 <nav class="omb-nav" style="max-width: 1320px; margin: 0 auto; background: rgba(246,241,234,0.92); border: 1px solid #E2D9CE; border-radius: 999px; padding: 8px 8px 8px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px">
@@ -125,7 +128,7 @@ input,textarea,select,button{font-family:inherit}
 <span style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 999px; background: #D7262E"></span>{{t.heroKicker}}</span>
 <span style="color: #6B5F57">ES / CA / EN</span>
 </div>
-<h1 style="margin: 0; font-family: Unbounded, Inter, sans-serif; font-weight: 600; font-size: clamp(42px, 6.8vw, 112px); line-height: 0.98; letter-spacing: -0.02em; max-width: 1200px; text-shadow: {{ heroShadow }}">{{t.heroTitle}}</h1>
+<h1 style="margin: 0; font-family: Unbounded, Inter, sans-serif; font-weight: 600; font-size: clamp(42px, 5.95vw, 98px); line-height: 0.98; letter-spacing: -0.02em; max-width: 1200px; text-shadow: {{ heroShadow }}">{{t.heroTitle}}</h1>
 <div style="display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between">
 <p style="margin: 0; font-size: 20px; line-height: 1.45; max-width: 520px; color: #3A322D">{{t.heroSub}}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
@@ -136,7 +139,8 @@ input,textarea,select,button{font-family:inherit}
 </section>
 
 <section style="max-width: 1320px; margin: 0 auto; padding: 16px 16px 0">
-<div class="omb-hero-box" style="position: relative; background: #D7262E; border-radius: 32px; overflow: hidden; box-sizing: border-box; color: #FFF1E0">
+<div class="omb-hero-box omb-peek-host" style="position: relative; background: #D7262E; border-radius: 32px; overflow: hidden; box-sizing: border-box; color: #FFF1E0">
+<svg class="omb-peek omb-peek-sm-hide" viewBox="0 0 160 160" aria-hidden="true" focusable="false" style="width: 150px; right: 24%; bottom: -40px; rotate: -10deg"><path d="M80 60 a6 6 0 0 1 12 0 a12 12 0 0 1 -24 0 a18 18 0 0 1 36 0 a24 24 0 0 1 -48 0 a30 30 0 0 1 60 0 a36 36 0 0 1 -72 0" fill="none" stroke="#FFF1E0" stroke-width="9" stroke-linecap="round"></path><path d="M80 96 C79 122 62 140 46 152 M80 96 C81 122 98 140 114 152" fill="none" stroke="#FFF1E0" stroke-width="9" stroke-linecap="round"></path></svg>
 <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <svg class="omb-spin-slow omb-hero-spiral" width="104" height="104" viewBox="0 0 160 160" aria-hidden="true" style="flex: none"><path d="M80 60 a6 6 0 0 1 12 0 a12 12 0 0 1 -24 0 a18 18 0 0 1 36 0 a24 24 0 0 1 -48 0 a30 30 0 0 1 60 0 a36 36 0 0 1 -72 0" fill="none" stroke="#FFF1E0" stroke-width="7" stroke-linecap="round"></path><path d="M80 96 C79 122 62 140 46 152 M80 96 C81 122 98 140 114 152" fill="none" stroke="#FFF1E0" stroke-width="7" stroke-linecap="round"></path><circle cx="86" cy="60" r="5" fill="#111111"></circle></svg>
 <div style="display: flex; flex-wrap: wrap; gap: 16px 40px">
@@ -179,7 +183,8 @@ input,textarea,select,button{font-family:inherit}
 </div>
 </section>
 
-<section id="servicios" style="max-width: 1320px; margin: 0 auto; padding: 112px 16px 96px; display: flex; flex-direction: column; gap: 48px">
+<section id="servicios" class="omb-peek-host" style="position: relative; max-width: 1320px; margin: 0 auto; padding: 112px 16px 96px; display: flex; flex-direction: column; gap: 48px">
+<svg class="omb-peek" viewBox="0 0 160 160" aria-hidden="true" focusable="false" style="width: 150px; right: -110px; top: 40px; rotate: -28deg"><path d="M80 60 a6 6 0 0 1 12 0 a12 12 0 0 1 -24 0 a18 18 0 0 1 36 0 a24 24 0 0 1 -48 0 a30 30 0 0 1 60 0 a36 36 0 0 1 -72 0" fill="none" stroke="#111111" stroke-width="9" stroke-linecap="round"></path><path d="M80 96 C79 122 62 140 46 152 M80 96 C81 122 98 140 114 152" fill="none" stroke="#111111" stroke-width="9" stroke-linecap="round"></path></svg>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">
 <h2 style="margin: 0; font-family: Unbounded, Inter, sans-serif; font-weight: 600; font-size: clamp(32px, 3.8vw, 55px); line-height: 0.98; letter-spacing: -0.02em; max-width: 760px">{{t.svcTitle}}</h2>
 <p style="margin: 0; font-size: 16px; color: #6B5F57; max-width: 320px">{{ svcSubText }}</p>
@@ -287,7 +292,8 @@ input,textarea,select,button{font-family:inherit}
 <a href="https://instagram.com/omboo.studio" style="font-weight: 600; font-size: 15px; border: 1px solid #111111; border-radius: 999px; padding: 12px 18px; text-decoration: none">{{t.workIg}}</a>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px">
-<figure style="grid-column: 1 / -1; margin: 0; background: #111111; color: #F6F1EA; border-radius: 24px; overflow: hidden; display: flex; flex-wrap: wrap">
+<figure class="omb-peek-host" style="position: relative; grid-column: 1 / -1; margin: 0; background: #111111; color: #F6F1EA; border-radius: 24px; overflow: hidden; display: flex; flex-wrap: wrap">
+<svg class="omb-peek" viewBox="0 0 160 160" aria-hidden="true" focusable="false" style="width: 130px; right: -34px; top: -40px; rotate: 200deg"><path d="M80 60 a6 6 0 0 1 12 0 a12 12 0 0 1 -24 0 a18 18 0 0 1 36 0 a24 24 0 0 1 -48 0 a30 30 0 0 1 60 0 a36 36 0 0 1 -72 0" fill="none" stroke="#FFF1E0" stroke-width="9" stroke-linecap="round"></path><path d="M80 96 C79 122 62 140 46 152 M80 96 C81 122 98 140 114 152" fill="none" stroke="#FFF1E0" stroke-width="9" stroke-linecap="round"></path></svg>
 <div style="flex: 1 1 600px; min-width: 0; display: flex; align-items: center; padding: 24px; box-sizing: border-box; background: #0A0A0A">
 <video src="85ac01003621124cc6d0d62cf4c9882c.mp4" poster="464908233b2272a935fc222d09743cd9.jpg" controls muted loop playsinline preload="none" aria-label="{{t.featTitle}}" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; display: block; background: #000000"></video>
 </div>
@@ -378,7 +384,8 @@ input,textarea,select,button{font-family:inherit}
 </section>
 </sc-if>
 
-<section id="nosotros" style="border-top: 1px solid #E2D9CE">
+<section id="nosotros" class="omb-peek-host" style="position: relative; border-top: 1px solid #E2D9CE">
+<svg class="omb-peek" viewBox="0 0 160 160" aria-hidden="true" focusable="false" style="width: 160px; left: -64px; bottom: 30px; rotate: 24deg"><path d="M80 60 a6 6 0 0 1 12 0 a12 12 0 0 1 -24 0 a18 18 0 0 1 36 0 a24 24 0 0 1 -48 0 a30 30 0 0 1 60 0 a36 36 0 0 1 -72 0" fill="none" stroke="#D7262E" stroke-width="9" stroke-linecap="round"></path><path d="M80 96 C79 122 62 140 46 152 M80 96 C81 122 98 140 114 152" fill="none" stroke="#D7262E" stroke-width="9" stroke-linecap="round"></path></svg>
 <div style="max-width: 1320px; margin: 0 auto; padding: 112px 16px; display: flex; flex-wrap: wrap; gap: 40px 64px">
 <div style="flex: 1 1 220px; font-size: 14px; font-weight: 500; display: flex; align-items: flex-start; gap: 8px"><span style="width: 8px; height: 8px; margin-top: 6px; border-radius: 999px; background: #D7262E"></span>{{t.aboutKicker}}</div>
 <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
@@ -411,7 +418,8 @@ input,textarea,select,button{font-family:inherit}
 </section>
 
 <section id="contacto" style="max-width: 1320px; margin: 0 auto; padding: 0 16px 16px">
-<div style="background: #D7262E; color: #FFFFFF; border-radius: 32px; padding: 56px 32px; display: flex; flex-wrap: wrap; gap: 40px 56px">
+<div class="omb-peek-host" style="position: relative; overflow: hidden; background: #D7262E; color: #FFFFFF; border-radius: 32px; padding: 56px 32px; display: flex; flex-wrap: wrap; gap: 40px 56px">
+<svg class="omb-peek" viewBox="0 0 160 160" aria-hidden="true" focusable="false" style="width: 170px; left: 36%; bottom: -48px; rotate: 8deg"><path d="M80 60 a6 6 0 0 1 12 0 a12 12 0 0 1 -24 0 a18 18 0 0 1 36 0 a24 24 0 0 1 -48 0 a30 30 0 0 1 60 0 a36 36 0 0 1 -72 0" fill="none" stroke="#FFF1E0" stroke-width="9" stroke-linecap="round"></path><path d="M80 96 C79 122 62 140 46 152 M80 96 C81 122 98 140 114 152" fill="none" stroke="#FFF1E0" stroke-width="9" stroke-linecap="round"></path></svg>
 <div style="flex: 1 1 380px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px">
 <h2 style="margin: 0; font-family: Unbounded, Inter, sans-serif; font-weight: 600; font-size: clamp(35px, 4.1vw, 64px); line-height: 0.95; letter-spacing: -0.02em">{{t.ctTitle}}</h2>
 <div style="display: flex; flex-direction: column; gap: 16px">
@@ -453,7 +461,8 @@ input,textarea,select,button{font-family:inherit}
 
 <sc-if value="{{ showNewsletter }}" hint-placeholder-val="{{ false }}">
 <section style="max-width: 1320px; margin: 0 auto; padding: 16px 16px 0">
-<div style="background: #111111; color: #F6F1EA; border-radius: 32px; padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between">
+<div class="omb-peek-host" style="position: relative; overflow: hidden; background: #111111; color: #F6F1EA; border-radius: 32px; padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between">
+<svg class="omb-peek" viewBox="0 0 160 160" aria-hidden="true" focusable="false" style="width: 120px; right: 34%; top: -62px; rotate: 180deg"><path d="M80 60 a6 6 0 0 1 12 0 a12 12 0 0 1 -24 0 a18 18 0 0 1 36 0 a24 24 0 0 1 -48 0 a30 30 0 0 1 60 0 a36 36 0 0 1 -72 0" fill="none" stroke="#FFF1E0" stroke-width="9" stroke-linecap="round"></path><path d="M80 96 C79 122 62 140 46 152 M80 96 C81 122 98 140 114 152" fill="none" stroke="#FFF1E0" stroke-width="9" stroke-linecap="round"></path></svg>
 <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-family: Unbounded, Inter, sans-serif; font-weight: 600; font-size: 32px; line-height: 1; letter-spacing: -0.02em">{{t.nlTitle}}</h2>
 <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #CDBFB2">{{t.nlSub}}</p>
@@ -583,9 +592,9 @@ es: [['Brief','Nos cuentas tu producto, tu público y tu objetivo, en una llamad
 en: [['Brief','Tell us about your product, audience and goal, in a quick call or in writing.','Day 1'],['Idea & script','We pitch concepts and the script. You pick one and we refine it together.','Days 1–2'],['Production','We create characters, scenes, voice and music, then edit with captions.','Days 2–3'],['Delivery','You get the ad ready to post, with one round of changes included.','Day 4']]
 };
 var FAQS = {
-ca: [['Quant triga un anunci?','Com a màxim 4 dies des que aproves la idea. Si és urgent, avisa’ns i mirem com accelerar-ho.'],['He d’enviar-vos el producte o gravar alguna cosa?','No cal. Amb bones fotos del teu producte n’hi ha prou per a la majoria d’anuncis.'],['Es nota que estan fets amb IA?','Busquem que semblin reals. Cuidem la llum, la pell, els moviments i el so perquè no semblin artificials.'],['Puc demanar canvis?','Sí. Cada anunci inclou una ronda d’ajustos, i el pack mensual té més marge.'],['De qui són els drets de l’anunci?','Teus. Un cop lliurat, el pots fer servir a les teves xarxes, la teva web i les teves campanyes de pagament.'],['Què és la paraula del dia?','El nostre joc gratuït: una paraula nova de 5 lletres cada dia, amb ratxa inclosa.']],
-es: [['¿Cuánto tarda un anuncio?','Como máximo 4 días desde que apruebas la idea. Si es urgente, avísanos y vemos cómo acelerarlo.'],['¿Tengo que enviaros el producto o filmar algo?','No hace falta. Con buenas fotos de tu producto alcanza para la mayoría de los anuncios.'],['¿Se nota que están hechos con IA?','Buscamos que se vean reales. Cuidamos la luz, la piel, los movimientos y el sonido para que no parezcan artificiales.'],['¿Puedo pedir cambios?','Sí. Cada anuncio incluye una ronda de ajustes, y el pack mensual tiene más margen.'],['¿De quién son los derechos del anuncio?','Tuyos. Al entregarlo, puedes usarlo en tus redes, tu web y tus campañas pagas.'],['¿Qué es la palabra del día?','Nuestro juego gratis: una palabra nueva de 5 letras cada día, con racha incluida.']],
-en: [['How long does an ad take?','4 days max from when you approve the idea. If it’s urgent, let us know and we’ll speed it up.'],['Do I need to send my product or film anything?','No. Good photos of your product are enough for most ads.'],['Do the ads look AI-made?','We aim for real. We care about light, skin, motion and sound so they don’t look artificial.'],['Can I ask for changes?','Yes. Every ad includes one round of tweaks, and the monthly pack has more room.'],['Who owns the ad?','You do. Once delivered, you can use it on your socials, website and paid campaigns.'],['What is the word of the day?','Our free game: a new 5-letter word every day, streak included.']]
+ca: [['Quant triga un anunci?','Com a màxim 4 dies des que aproves la idea. Si és urgent, avisa’ns i mirem com accelerar-ho.'],['He d’enviar-vos el producte o gravar alguna cosa?','No cal. Amb bones fotos del teu producte n’hi ha prou per a la majoria d’anuncis.'],['Es nota que estan fets amb IA?','Busquem que semblin reals. Cuidem la llum, la pell, els moviments i el so perquè no semblin artificials.'],['Per què no ho faig jo amb una eina d’IA?','Pots fer-ho, i moltes marques paguen aquestes eines sense treure’n partit. Nosaltres no cobrem l’eina: cobrem la direcció. La idea, el guió, el personatge que es manté igual a cada pla, la llum, el ritme i saber quan una cosa encara no està bé. El que a tu et costaria setmanes de proves, t’ho entreguem llest per publicar.'],['Puc demanar canvis?','Sí. Cada anunci inclou una ronda d’ajustos, i el pack mensual té més marge.'],['De qui són els drets de l’anunci?','Teus. Un cop lliurat, el pots fer servir a les teves xarxes, la teva web i les teves campanyes de pagament.'],['Què és la paraula del dia?','El nostre joc gratuït: una paraula nova de 5 lletres cada dia, amb ratxa inclosa.']],
+es: [['¿Cuánto tarda un anuncio?','Como máximo 4 días desde que apruebas la idea. Si es urgente, avísanos y vemos cómo acelerarlo.'],['¿Tengo que enviaros el producto o filmar algo?','No hace falta. Con buenas fotos de tu producto alcanza para la mayoría de los anuncios.'],['¿Se nota que están hechos con IA?','Buscamos que se vean reales. Cuidamos la luz, la piel, los movimientos y el sonido para que no parezcan artificiales.'],['¿Por qué no lo hago yo con una herramienta de IA?','Puedes, y muchas marcas pagan esas herramientas sin sacarles partido. Nosotros no cobramos la herramienta: cobramos la dirección. La idea, el guion, el personaje que se mantiene igual en cada plano, la luz, el ritmo y saber cuándo algo todavía no está bien. Lo que a ti te llevaría semanas de pruebas, te lo entregamos listo para publicar.'],['¿Puedo pedir cambios?','Sí. Cada anuncio incluye una ronda de ajustes, y el pack mensual tiene más margen.'],['¿De quién son los derechos del anuncio?','Tuyos. Al entregarlo, puedes usarlo en tus redes, tu web y tus campañas pagas.'],['¿Qué es la palabra del día?','Nuestro juego gratis: una palabra nueva de 5 letras cada día, con racha incluida.']],
+en: [['How long does an ad take?','4 days max from when you approve the idea. If it’s urgent, let us know and we’ll speed it up.'],['Do I need to send my product or film anything?','No. Good photos of your product are enough for most ads.'],['Do the ads look AI-made?','We aim for real. We care about light, skin, motion and sound so they don’t look artificial.'],['Why not just do it myself with an AI tool?','You can, and plenty of brands pay for those tools without getting much out of them. We don’t charge for the tool: we charge for the direction. The idea, the script, a character that stays the same in every shot, the light, the pacing, and knowing when something isn’t right yet. What would take you weeks of trial and error, we deliver ready to post.'],['Can I ask for changes?','Yes. Every ad includes one round of tweaks, and the monthly pack has more room.'],['Who owns the ad?','You do. Once delivered, you can use it on your socials, website and paid campaigns.'],['What is the word of the day?','Our free game: a new 5-letter word every day, streak included.']]
 };
 var REELS = {ca:[['Llar','Producte'],['Moda','Personatge'],['Cosmètica','Foto'],['Menjar','Reel']], es:[['Hogar','Producto'],['Moda','Personaje'],['Cosmética','Foto'],['Comida','Reel']], en:[['Home','Product'],['Fashion','Character'],['Beauty','Photo'],['Food','Reel']]};
 var REEL_COL = [['#111111','#F6F1EA'],['#F5A3A6','#111111'],['#EAE2D7','#111111'],['#D7262E','#FFFFFF']];
