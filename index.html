@@ -40,6 +40,7 @@ section[id]{scroll-margin-top:88px}
 .omb-hero-work{flex:0 0 36%;min-width:0}
 .omb-stat{font-size:clamp(30px,3.2vw,45px)}
 @media (max-width:640px){.omb-hero-box{gap:16px;padding:20px}.omb-hero-box{flex-direction:column;align-items:stretch}.omb-hero-work{flex:none;width:100%;order:-1;gap:12px !important}.omb-hero-spiral{display:none}.omb-hero-spiral{width:64px !important;height:64px !important}.omb-stat-lbl{font-size:12px !important}}
+.omb-sr{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 a{color:inherit}a:hover{color:#D7262E}
 input,textarea,select,button{font-family:inherit}
 @keyframes omb-wall{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -311,7 +312,7 @@ input,textarea,select,button{font-family:inherit}
 <span style="position: absolute; top: 20px; left: 20px; background: #FFFFFF; color: #111111; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px">{{t.baBefore}}</span>
 <span style="position: absolute; top: 20px; right: 20px; background: #111111; color: #FFFFFF; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px">{{t.baAfter}}</span>
 </div>
-<label style="display: flex; align-items: center; gap: 14px; width: 100%; max-width: 560px; margin: 0 auto; font-size: 14px; font-weight: 600">{{t.baDrag}}<input type="range" min="0" max="100" value="{{ ba }}" onChange="{{ onBa }}" aria-label="{{t.baDrag}}" style="flex: 1; accent-color: #D7262E; min-height: 44px"></label>
+<label class="omb-sr">{{t.baDrag}}<input type="range" min="0" max="100" value="{{ ba }}" onChange="{{ onBa }}" aria-label="{{t.baDrag}}" style="flex: 1; accent-color: #D7262E; min-height: 44px"></label>
 </section>
 
 <section id="portfolio" style="max-width: 1320px; margin: 0 auto; padding: 112px 16px; display: flex; flex-direction: column; gap: 40px">
