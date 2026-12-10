@@ -24,6 +24,7 @@
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem('omboo_theme')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')document.documentElement.classList.add('dark')})()</script>
 
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -99,6 +100,34 @@ input,textarea,select,button{font-family:inherit}
 @media (hover:hover){.omb-vp.is-playing:not(:hover):not(:focus-within) .omb-vc{opacity:0}}
 .omb-vp:fullscreen{max-width:none !important;border-radius:0 !important;display:flex;align-items:center;justify-content:center}
 .omb-vp:fullscreen video{width:100%;height:100%;aspect-ratio:auto !important;object-fit:contain}
+/* Modo oscuro: pisa los colores en línea de la plantilla. */
+.omb-theme .omb-ico-sun{display:none}
+html.dark .omb-theme .omb-ico-sun{display:block}html.dark .omb-theme .omb-ico-moon{display:none}
+html.dark{color-scheme:dark}
+@media (max-width:480px){.omb-theme{width:38px !important;height:38px !important}.omb-theme svg{width:21px;height:21px}.omb-nav{gap:6px !important;padding-left:14px !important}.omb-nav [role="group"] button{padding:8px 9px !important}}
+html.dark body,html.dark [style*="background: rgb(246, 241, 234)"]{background:#15110F !important}
+html.dark #dc-root>div,html.dark [style*="color: rgb(17, 17, 17)"]{color:#F3ECE3 !important}
+html.dark .omb-burger path{stroke:#111111}
+html.dark .omb-nav{background:rgba(21,17,15,.97) !important;border-color:#3A302B !important}
+html.dark [style*="background: rgb(255, 255, 255)"]{background:#221C19 !important}
+html.dark [style*="background: rgb(234, 226, 215)"],html.dark .omb-theme{background:#2E2622 !important}
+html.dark [style*="background: rgb(241, 228, 207)"],html.dark [style*="background: rgb(207, 198, 187)"]{background:#2E2622 !important}
+html.dark [style*="background: rgb(255, 241, 224)"]{background:#241D19 !important}
+html.dark [style*="border: 1px solid rgb(226, 217, 206)"],html.dark [style*="border-top: 1px solid rgb(226, 217, 206)"],html.dark [style*="border-bottom: 1px solid rgb(226, 217, 206)"]{border-color:#3A302B !important}
+html.dark [style*="border-top: 1px solid rgb(213, 202, 189)"],html.dark [style*="border-bottom: 1px solid rgb(213, 202, 189)"],html.dark [style*="border: 1px dashed rgb(205, 191, 178)"]{border-color:#3A302B !important}
+html.dark [style*="color: rgb(107, 95, 87)"],html.dark [style*="color: rgb(138, 125, 114)"],html.dark [style*="color: rgb(168, 153, 140)"]{color:#B9ACA1 !important}
+html.dark [style*="color: rgb(58, 50, 45)"],html.dark [style*="color: rgb(74, 64, 64)"]{color:#DDD2C7 !important}
+html.dark [style*="color: rgb(176, 30, 37)"]{color:#FF8A8F !important}
+/* Lo negro: los botones pasan a crema, las tarjetas a gris cálido. */
+html.dark a[style*="background: rgb(17, 17, 17)"],html.dark button[style*="background: rgb(17, 17, 17)"],html.dark span[style*="background: rgb(17, 17, 17)"]{background:#F3ECE3 !important;color:#111111 !important}
+html.dark a[style*="border: 1px solid rgb(17, 17, 17)"],html.dark button[style*="border: 1px solid rgb(17, 17, 17)"]{border-color:#F3ECE3 !important}
+html.dark div[style*="background: rgb(17, 17, 17)"]:not(.omb-vp):not(.omb-ba):not(.omb-wall-card):not(.omb-phone),html.dark figure[style*="background: rgb(17, 17, 17)"]{background:#221C19 !important}
+html.dark [stroke="#111111"]{stroke:#F3ECE3}
+html.dark .omb-theme .omb-ico-moon path[fill="#111111"]{fill:#F3ECE3}
+/* Dentro de bloques de color propios el texto oscuro se queda oscuro. */
+html.dark [style*="background: rgb(245, 163, 166)"],html.dark [style*="background: rgb(245, 163, 166)"] *,html.dark [style*="background: rgb(201, 164, 92)"],html.dark [style*="background: rgb(201, 164, 92)"] *{color:#111111 !important}
+html.dark input,html.dark textarea,html.dark select{color:#F3ECE3}
+html.dark ::placeholder{color:#8F8279}
 </style>
 
 </head>
@@ -127,6 +156,7 @@ input,textarea,select,button{font-family:inherit}
 <button onClick="{{ setCa }}" aria-pressed="{{ isCa }}" style="border: 0; border-radius: 999px; padding: 8px 12px; min-height: 36px; font-weight: 600; font-size: 13px; cursor: pointer; background: {{ caBg }}; color: #111111">CA</button>
 <button onClick="{{ setEn }}" aria-pressed="{{ isEn }}" style="border: 0; border-radius: 999px; padding: 8px 12px; min-height: 36px; font-weight: 600; font-size: 13px; cursor: pointer; background: {{ enBg }}; color: #111111">EN</button>
 </div>
+<button class="omb-theme" onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}" style="flex: none; width: 44px; height: 44px; border: 0; border-radius: 999px; background: #EAE2D7; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg class="omb-ico-moon" width="24" height="24" viewBox="16 -4 128 128" aria-hidden="true" focusable="false"><path d="M80 8 A52 52 0 1 0 131.6 66.6 A44 44 0 0 1 80 8 Z" fill="#111111"></path><path d="M52 82 a4 4 0 0 1 8 0 a8 8 0 0 1 -16 0 a12 12 0 0 1 24 0 a16 16 0 0 1 -32 0" fill="none" stroke="#F6F1EA" stroke-width="6" stroke-linecap="round"></path><circle cx="88" cy="100" r="6" fill="#D7262E"></circle><circle cx="40" cy="44" r="5" fill="#D7262E"></circle></svg><svg class="omb-ico-sun" width="24" height="24" viewBox="16 -4 128 128" aria-hidden="true" focusable="false"><path d="M80 60 a6 6 0 0 1 12 0 a12 12 0 0 1 -24 0 a18 18 0 0 1 36 0 a24 24 0 0 1 -48 0 a30 30 0 0 1 60 0" fill="none" stroke="#D7262E" stroke-width="10" stroke-linecap="round"></path><g stroke="#D7262E" stroke-width="10" stroke-linecap="round"><path d="M80 8 V-1 M80 112 V121 M28 60 H19 M132 60 H141 M43 23 L37 17 M117 23 L123 17 M43 97 L37 103 M117 97 L123 103"></path></g></svg></button>
 <a href="#contacto" class="omb-cta" style="background: #111111; color: #F6F1EA; text-decoration: none; font-weight: 600; font-size: 14px; padding: 13px 20px; border-radius: 999px">{{t.navCta}}</a>
 <button class="omb-burger" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-label="{{t.menu}}" style="display: none; width: 44px; height: 44px; border: 0; border-radius: 999px; background: #111111; color: #F6F1EA; align-items: center; justify-content: center; cursor: pointer; flex: none"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="{{ burgerPath }}" stroke="#F6F1EA" stroke-width="2" stroke-linecap="round" fill="none"></path></svg></button>
 </nav>
@@ -545,7 +575,7 @@ input,textarea,select,button{font-family:inherit}
 var T = {
 ca: {
 clTag:'Reel propi · Personatge de marca · 15 s', clTitle:'Again', clDesc:'Reel per a les nostres xarxes amb un personatge creat des de zero: un ninot que rep encàrrecs impossibles fins que no pot més. Personatge, animació, so i muntatge fets a l’estudi.', clP:'Un reel que la gent vulgui tornar a veure i compartir.', clG:'Reel vertical de 15 s amb personatge propi, so i muntatge.', clC:'Instagram Reels i TikTok.', featTag:'Concepte d’anunci · Personatge de marca', featTitle:'Anunci EsperaBé', featDesc:'Anunci de concepte per a una app inventada. Un personatge creat des de zero. Amb rastreig 360° i seguiment de càmera manté la mateixa cara, roba i gestos a cada pla, sense incongruències.',
-menu:'Menú', privNote:'En enviar acceptes que fem servir les teves dades per respondre’t, segons la', privLink:'Política de privacitat', nlNote:'Et pots donar de baixa quan vulguis. Més info a la', legalAviso:'Avís legal', legalPriv:'Privacitat', legalCookies:'Política de galetes', cookieConfig:'Configurar galetes', cookieOk:'D’acord', cookieText:'Només guardem al teu navegador l’idioma i la ratxa del joc. No fem servir galetes d’analítica ni de publicitat. Més info a la', cookieAccept:'Acceptar', cookieReject:'Rebutjar',
+menu:'Menú', privNote:'En enviar acceptes que fem servir les teves dades per respondre’t, segons la', privLink:'Política de privacitat', nlNote:'Et pots donar de baixa quan vulguis. Més info a la', legalAviso:'Avís legal', legalPriv:'Privacitat', legalCookies:'Política de galetes', cookieConfig:'Configurar galetes', cookieOk:'D’acord', cookieText:'Només guardem al teu navegador l’idioma, el mode clar o fosc i la ratxa del joc. No fem servir galetes d’analítica ni de publicitat. Més info a la', cookieAccept:'Acceptar', cookieReject:'Rebutjar',
 baTitle:'Abans i després', baSub:'Arrossega per veure com canvia una foto de producte normal quan la portem a un escenari.', baBefore:'Foto del producte', baAfter:'Amb OMBOO', baBeforePh:'La teva foto del producte', baBeforeAlt:'Bossa de tela OMBOO amb l’espiral vermella, fotografiada sobre fons negre', baAfterAlt:'La mateixa bossa penjada a l’espatlla d’una noia en un carrer del Gòtic', baAfterPh:'La mateixa foto, en un escenari creat per nosaltres', baDrag:'Comparar',
 brandsTitle:'Marques que confien en nosaltres', brandPh:'La teva marca aquí', testiTitle:'El que diuen els nostres clients', testiPh:'[Testimoni del primer client]', testiName:'[Nom · Marca]',
 nlTitle:'Idees d’anuncis a la teva safata d’entrada', nlSub:'Un cop al mes: tendències, trucs i anuncis que funcionen. Sense correu brossa.', nlLabel:'El teu correu', nlBtn:'Subscriure’m', nlOk:'Fet! T’escriurem aviat.',
@@ -567,7 +597,7 @@ footer:'© 2026 OMBOO · Fem ombra. · Barcelona'
 },
 es: {
 clTag:'Reel propio · Personaje de marca · 15 s', clTitle:'Again', clDesc:'Reel para nuestras redes con un personaje creado desde cero: un muñequito que recibe pedidos imposibles hasta que no da más. Personaje, animación, sonido y montaje hechos en el estudio.', clP:'Un reel que la gente quiera volver a ver y compartir.', clG:'Reel vertical de 15 s con personaje propio, sonido y montaje.', clC:'Instagram Reels y TikTok.', featTag:'Concepto de anuncio · Personaje de marca', featTitle:'Anuncio EsperaBé', featDesc:'Anuncio de concepto para una app inventada. Un personaje creado desde cero. Con rastreo 360° y seguimiento de cámara mantiene la misma cara, ropa y gestos en cada plano, sin incongruencias.',
-menu:'Menú', privNote:'Al enviar aceptas que usemos tus datos para responderte, según la', privLink:'Política de privacidad', nlNote:'Puedes darte de baja cuando quieras. Más info en la', legalAviso:'Aviso legal', legalPriv:'Privacidad', legalCookies:'Política de cookies', cookieConfig:'Configurar cookies', cookieOk:'Entendido', cookieText:'Solo guardamos en tu navegador el idioma y tu racha del juego. No usamos cookies de analítica ni de publicidad. Más info en la', cookieAccept:'Aceptar', cookieReject:'Rechazar',
+menu:'Menú', privNote:'Al enviar aceptas que usemos tus datos para responderte, según la', privLink:'Política de privacidad', nlNote:'Puedes darte de baja cuando quieras. Más info en la', legalAviso:'Aviso legal', legalPriv:'Privacidad', legalCookies:'Política de cookies', cookieConfig:'Configurar cookies', cookieOk:'Entendido', cookieText:'Solo guardamos en tu navegador el idioma, el modo claro u oscuro y tu racha del juego. No usamos cookies de analítica ni de publicidad. Más info en la', cookieAccept:'Aceptar', cookieReject:'Rechazar',
 baTitle:'Antes y después', baSub:'Arrastra para ver cómo cambia una foto de producto normal cuando la llevamos a un escenario.', baBefore:'Foto del producto', baAfter:'Con OMBOO', baBeforePh:'Tu foto del producto', baBeforeAlt:'Bolsa de tela OMBOO con la espiral roja, fotografiada sobre fondo negro', baAfterAlt:'La misma bolsa colgada del hombro de una chica en una calle del Gótico', baAfterPh:'La misma foto, en un escenario creado por nosotros', baDrag:'Comparar',
 brandsTitle:'Marcas que confían en nosotros', brandPh:'Tu marca aquí', testiTitle:'Lo que dicen nuestros clientes', testiPh:'[Testimonio del primer cliente]', testiName:'[Nombre · Marca]',
 nlTitle:'Ideas de anuncios en tu bandeja de entrada', nlSub:'Una vez al mes: tendencias, trucos y anuncios que funcionan. Sin spam.', nlLabel:'Tu email', nlBtn:'Suscribirme', nlOk:'¡Listo! Te escribiremos pronto.',
@@ -589,7 +619,7 @@ footer:'© 2026 OMBOO · Hacemos sombra. · Barcelona'
 },
 en: {
 clTag:'Own reel · Brand character · 15 s', clTitle:'Again', clDesc:'A reel for our own socials with a character built from scratch: a little figure who gets impossible requests until it can’t take any more. Character, animation, sound and edit made in the studio.', clP:'A reel people want to rewatch and share.', clG:'A 15 s vertical reel with an original character, sound and edit.', clC:'Instagram Reels and TikTok.', featTag:'Ad concept · Brand character', featTitle:'EsperaBé ad', featDesc:'Concept ad for a made-up app. A character built from scratch. With 360° tracking and camera tracking, the same face, clothes and gestures hold in every shot, with no inconsistencies.',
-menu:'Menu', privNote:'By sending, you agree that we use your data to reply to you, as described in our', privLink:'Privacy policy', nlNote:'Unsubscribe anytime. More info in our', legalAviso:'Legal notice', legalPriv:'Privacy', legalCookies:'Cookie policy', cookieConfig:'Cookie settings', cookieOk:'Got it', cookieText:'We only store your language and game streak in your browser. No analytics or advertising cookies. More info in our', cookieAccept:'Accept', cookieReject:'Reject',
+menu:'Menu', privNote:'By sending, you agree that we use your data to reply to you, as described in our', privLink:'Privacy policy', nlNote:'Unsubscribe anytime. More info in our', legalAviso:'Legal notice', legalPriv:'Privacy', legalCookies:'Cookie policy', cookieConfig:'Cookie settings', cookieOk:'Got it', cookieText:'We only store your language, light or dark mode and game streak in your browser. No analytics or advertising cookies. More info in our', cookieAccept:'Accept', cookieReject:'Reject',
 baTitle:'Before & after', baSub:'Drag to see how a plain product photo changes once we put it in a scene.', baBefore:'Product photo', baAfter:'With OMBOO', baBeforePh:'Your product photo', baBeforeAlt:'OMBOO tote bag with the red spiral, shot on a black background', baAfterAlt:'The same tote on a woman’s shoulder in a Gothic Quarter street', baAfterPh:'The same photo, in a setting we created', baDrag:'Compare',
 brandsTitle:'Brands that trust us', brandPh:'Your brand here', testiTitle:'What our clients say', testiPh:'[First client testimonial]', testiName:'[Name · Brand]',
 nlTitle:'Ad ideas in your inbox', nlSub:'Once a month: trends, tricks and ads that work. No spam.', nlLabel:'Your email', nlBtn:'Subscribe', nlOk:'Done! We’ll be in touch soon.',
@@ -652,7 +682,7 @@ var SHOW_NEWSLETTER = false;
 
 class Component extends DCLogic {
   constructor(props) { super(props); var ck = null; try { ck = window.localStorage.getItem('omboo_cookies'); } catch (e) {}
-    this.state = { pick: -1, pickRef: '', wallActive: -1, wallPaused: false, lang: loadLang(), faqOpen: -1, sent: false, ba: 50, nl: false, menu: false, cookies: ck, sx: 8, sy: 8, acc: 'ar', six: null }; }
+    this.state = { pick: -1, pickRef: '', wallActive: -1, wallPaused: false, lang: loadLang(), faqOpen: -1, sent: false, ba: 50, nl: false, menu: false, cookies: ck, sx: 8, sy: 8, acc: 'ar', six: null, dark: document.documentElement.classList.contains('dark') }; }
   componentDidMount() {
     // Pausa los videos que no están en pantalla (ahorra datos y batería en móvil).
     // Controles propios (estilo OMBOO) para los vídeos del portfolio.
@@ -684,6 +714,7 @@ class Component extends DCLogic {
       ['play','pause','volumechange','loadstart'].forEach(function(ev){ v.addEventListener(ev, sync); });
       v.addEventListener('play', function(){ cancelAnimationFrame(raf); prog(); }); v.addEventListener('seeked', prog); v.addEventListener('loadedmetadata', prog);
       sync(); };
+    var self0 = this; if (window.matchMedia) { var mq = window.matchMedia('(prefers-color-scheme: dark)'), onMq = function(e){ var saved; try { saved = window.localStorage.getItem('omboo_theme'); } catch (x) {} if (saved) return; document.documentElement.classList.toggle('dark', e.matches); self0.setState({ dark: e.matches }); }; if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq); }
     var vcScan = function(){ document.querySelectorAll('#dc-root .omb-vp').forEach(vcInit); };
     vcScan(); new MutationObserver(vcScan).observe(document.getElementById('dc-root'), { childList: true, subtree: true });
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -767,6 +798,8 @@ class Component extends DCLogic {
       wallPaused: !!s.wallPaused, wallState: s.wallPaused ? 'paused' : 'running', wallRunning: !s.wallPaused, wallBtn: s.wallPaused ? t.wallPlay : t.wallPause,
       toggleWall: function(){ self.setState({ wallPaused: !self.state.wallPaused }); },
       showSocial: this.props.showSocial ?? false,
+      themeLabel: ({ es: ['Modo oscuro','Modo claro'], ca: ['Mode fosc','Mode clar'], en: ['Dark mode','Light mode'] }[L] || ['Modo oscuro','Modo claro'])[s.dark ? 1 : 0],
+      toggleTheme: function(){ var d = !s.dark; document.documentElement.classList.toggle('dark', d); try { window.localStorage.setItem('omboo_theme', d ? 'dark' : 'light'); } catch (e) {} self.setState({ dark: d }); },
       menuOpen: s.menu, toggleMenu: function(){ self.setState({ menu: !s.menu }); }, closeMenu: function(){ self.setState({ menu: false }); },
       burgerPath: s.menu ? 'M3 1 L15 13 M15 1 L3 13' : 'M1 2 H17 M1 7 H17 M1 12 H17',
       showCookies: !s.cookies,
