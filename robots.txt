@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://omboo.github.io/sitemap.xml
+Sitemap: https://omboostudio.github.io/sitemap.xml
